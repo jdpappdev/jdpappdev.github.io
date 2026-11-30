@@ -32,6 +32,14 @@ contactForm?.addEventListener('submit', (event) => {
     `Reply to: ${email}`
   ].join('\n');
 
+  if (event.submitter?.value === 'gmail') {
+    const compose = new URL('https://mail.google.com/mail/');
+    compose.search = new URLSearchParams({ view: 'cm', fs: '1', to: recipient, su: subject, body });
+    window.open(compose.href, '_blank', 'noopener,noreferrer');
+    status.textContent = 'Review and send your draft in the Gmail tab.';
+    return;
+  }
+
   status.textContent = 'Your email app should open with this message. Review it and press Send there.';
   window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });

@@ -56,13 +56,16 @@
 .contact-field textarea { min-height:130px; resize:vertical; }
 .contact-field input:hover,.contact-field select:hover,.contact-field textarea:hover { border-color:rgba(195,226,232,.4); }
 .contact-field input:focus-visible,.contact-field select:focus-visible,.contact-field textarea:focus-visible { border-color:#52d6f4; box-shadow:0 0 0 3px rgba(82,214,244,.13); }
-.contact-form-bottom { display:flex; align-items:center; gap:20px; padding-top:4px; }
+.contact-form-bottom { display:grid; gap:12px; padding-top:4px; }
+.contact-form-options { display:flex; flex-wrap:wrap; gap:12px; }
 .contact-submit { flex:none; display:inline-flex; align-items:center; justify-content:space-between; gap:18px; min-height:50px; padding:12px 18px; border:1px solid #80e0f3; border-radius:6px; background:#52d6f4; color:#091519; font:700 .85rem/1 var(--sans); cursor:pointer; transition:background .25s ease,transform .25s ease; }
 .contact-submit:hover,.contact-submit:focus-visible { background:#a0ebfa; transform:translateY(-2px); }
 .contact-submit:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.contact-submit-secondary { border-color:#64818a; background:transparent; color:#e8f5f7; }
+.contact-submit-secondary:hover,.contact-submit-secondary:focus-visible { background:#243d45; }
 .contact-form-bottom p { margin:0; color:#a9bdc1; font-size:.75rem; line-height:1.55; }
 .contact-form-status { min-height:0; margin:14px 0 0; color:#a9dce5; font-size:.8rem; line-height:1.5; }
 .contact-form-status:empty { display:none; }
-@media(max-width:560px) { .contact-form-row { grid-template-columns:1fr; gap:0; } .contact-form-bottom { align-items:stretch; flex-direction:column; gap:12px; } .contact-submit { justify-content:center; } }
+@media(max-width:560px) { .contact-form-row { grid-template-columns:1fr; gap:0; } .contact-form-options { flex-direction:column; } .contact-submit { justify-content:center; } }
 @media(prefers-reduced-motion:reduce) { .contact-submit { transition:none; } .contact-submit:hover { transform:none; } }
 @media(prefers-reduced-motion:reduce) { .contact-signal,.contact-signal::after { animation:none; } }

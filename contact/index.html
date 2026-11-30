@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/bentos.css">
   <link rel="stylesheet" href="/assets/palette-final.css?v=responsive-20261125">
-  <link rel="stylesheet" href="/assets/contact.css">
+  <link rel="stylesheet" href="/assets/contact.css?v=webmail">
 </head>
 <body class="contact-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,13 +47,13 @@
         </div>
         <div class="contact-field"><label for="contact-interest">What is this about?</label><select id="contact-interest" name="interest"><option value="">Choose a topic (optional)</option><option value="A role or opportunity">A role or opportunity</option><option value="Project coordination">Project coordination</option><option value="A digital project">A digital project</option><option value="Research or content">Research or content</option><option value="Creative collaboration">Creative collaboration</option><option value="Something else">Something else</option></select></div>
         <div class="contact-field"><label for="contact-message">A few details <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows="5" maxlength="1500" placeholder="What are you working on, and how could I help?" required></textarea></div>
-        <div class="contact-form-bottom"><button type="submit" class="contact-submit">Prepare email</button><p>Your email app will open with your message ready to review and send.</p></div>
+        <div class="contact-form-bottom"><div class="contact-form-options"><button type="submit" class="contact-submit" value="gmail">Open in Gmail</button><button type="submit" class="contact-submit contact-submit-secondary" value="app">Open in email app</button></div><p>Review and send the draft in Gmail or in your device’s email app.</p></div>
         <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </div></main>
   <footer class="site-footer contact-footer"><div class="wrap"><div class="footer-bottom"><span>&copy; <span data-year>2026</span> Jade Polo</span><a href="#main">Back to top</a></div></div></footer>
   <script src="/scripts/site.js" defer></script>
-  <script src="/scripts/contact-form.js" defer></script>
+  <script src="/scripts/contact-form.js?v=webmail" defer></script>
 </body>
 </html>
