@@ -18,25 +18,29 @@ window.developerBriefs = {
     title: 'Assured Capture',
     subtitle: 'A field-inspection workflow for capturing findings and preparing documentation.',
     description: 'A mobile-first demo for recording inspection scope, issues, and photo evidence, then preparing reviewable documentation for export.',
-    role: 'I directed the inspection flow, from setting the scope and recording photo evidence to reviewing an export. I used AI tools to implement and debug the demo, including its offline capture and sync workflow.',
-    process: ['Set the inspection scope.', 'Record findings and attach photo evidence.', 'Keep records available offline.', 'Sync records and prepare a document for review.'],
-    tools: 'IndexedDB for local records, Firestore sync, photo evidence, and document export. AI tools helped with implementation and debugging.',
-    status: 'The public demo currently opens at sign-in.',
-    limitation: 'You will need the configured account to access the demo and its sync features.',
+    role: 'I directed the inspection flow, from setting the scope and recording photo evidence to reviewing an export. I used AI tools to implement and debug the demo, including its offline capture and export workflow.',
+    process: ['Set the inspection scope.', 'Record findings and attach photo evidence.', 'Keep records available offline.', 'Preview and export a report.'],
+    tools: 'IndexedDB for local records, photo markup, and PDF or DOCX export. AI tools helped with implementation and debugging.',
+    status: 'Open the sample workspace to explore five fictional inspections. No sign-in is needed.',
+    limitation: 'Edits stay in this browser.',
     link: 'https://assured-capture-demo.vercel.app/',
-    label: 'Open demo'
+    label: 'Open demo',
+    repo: 'https://github.com/jdpappdev/assured-capture-demo',
+    qrImage: '/assets/assured-capture-qr.png'
   },
-  'deaf-contact-record': {
-    type: 'Developer project · Prototype',
-    title: 'Deaf Contact Record',
-    subtitle: 'A prototype for coordinating contact profiles, visits, territories, and follow-ups.',
-    description: 'A mobile-first prototype exploring profile records, visit history, territory assignments, follow-ups, maps, and photos for a group workflow.',
-    role: 'I designed the record structure and directed the mobile flows for contacts, visits, territories, follow-ups, and maps. I used AI tools for coding and iterated on the resulting prototype.',
-    process: ['Set up linked contact and visit records.', 'Add territory and follow-up views.', 'Add map and photo support.', 'Refine the screens for mobile use.'],
-    tools: 'React, TypeScript, Vite, Tailwind CSS, IndexedDB, Leaflet/OpenStreetMap, and Firebase/Firestore were used across the prototype work.',
-    status: 'Prototype with a public demo.',
-    limitation: 'This demo is for review only. Do not enter real or private contact information.',
-    link: 'https://demo-contact-record.netlify.app',
-    label: 'Open prototype demo'
+  'field-and-follow': {
+    type: 'Developer project · Web and Android app',
+    title: 'Field and Follow',
+    subtitle: 'A local-first planner for contacts, field visits, and follow-ups.',
+    description: 'Keep a visit history for each contact, schedule follow-ups in a calendar, and organize saved locations by territory. Records are stored on the device, with JSON export and restore for backups.',
+    role: 'I directed the contact, visit, and follow-up workflows, reviewed the mobile interface, and used AI tools to build and refine the app.',
+    process: ['Link contact profiles to visits and follow-ups.', 'Add a calendar and territory maps.', 'Support local backups and restore.', 'Package the app for web and Android.'],
+    tools: 'React, TypeScript, Vite, Tailwind CSS, IndexedDB, Leaflet, and Capacitor.',
+    status: 'The web app is live. An Android build is also available for the project.',
+    limitation: 'Records stay on the device. Map tiles need an internet connection.',
+    link: 'https://field-and-follow.vercel.app/',
+    label: 'Open web app',
+    repo: 'https://github.com/jdpappdev/field-and-follow',
+    qrImage: '/assets/field-and-follow-qr.png'
   }
 };
