@@ -73,7 +73,7 @@ p,.lede,.small-note,.side-note,.case-body p,.proof-card p{color:#B5B5B5}
 .closing-panel .eyebrow{color:#52D6F4!important}
 .closing-panel h2{color:#F5F5F5!important}
 .closing-panel>p:not(.eyebrow){color:#B5B5B5!important}
-.site-footer{background:#050505!important}
+.site-footer{background:#050505!important;overflow:hidden;overflow:clip}
 
 .case-body h3,.crumbs,.crumbs a{color:#F5F5F5!important}
 .project-outline{background:#171717!important}
@@ -982,7 +982,7 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 .sample-brief .micro-label { display: inline-block; margin-bottom: 5px; line-height: 1.5; }
 .sample-brief p { margin: 0 !important; font-size: .87rem !important; line-height: 1.7 !important; }
 .closing-panel h2 { max-width: 16ch; margin-bottom: 14px !important; font-size: clamp(2rem, 3.4vw, 2.8rem) !important; line-height: 1.14 !important; }
-.closing-panel{padding:32px 36px!important;overflow:hidden;overflow:clip}
+.closing-panel{padding:32px 36px!important;overflow:visible}
 .closing-panel>.eyebrow{margin:0!important}
 .closing-panel .closing-content{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .closing-panel .closing-content h2{flex:1;max-width:none;margin:0!important;text-align:left!important;font-size:clamp(1.8rem,3vw,2.5rem)!important;line-height:1.16!important}
@@ -1120,7 +1120,7 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 .closing-panel .closing-content h2{flex:0 1 auto;min-width:0;text-align:right!important;text-wrap:balance}
 .site-footer .footer-bottom{margin-top:24px!important;border-top:0!important;padding-top:0!important}
 .site-footer .closing-panel{background-color:rgba(18,22,24,.72)!important;background-image:radial-gradient(rgba(255,255,255,.045) .55px,transparent .75px),radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.1),transparent 45%),linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.012) 58%,rgba(82,214,244,.045))!important;background-size:5px 5px,auto,auto!important;border-color:rgba(255,255,255,.16)!important;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px rgba(255,255,255,.16),inset 0 0 30px rgba(255,255,255,.018),0 12px 32px rgba(0,0,0,.3),0 0 25px rgba(82,214,244,.07)!important}
-@media(max-width:700px){.closing-panel .closing-content{align-items:center;gap:0}.closing-panel .closing-content h2{text-align:center!important;white-space:normal}}
+@media(max-width:1000px){.closing-panel .closing-content{align-items:center;flex-direction:column;gap:14px}.closing-panel .closing-content h2{text-align:center!important;white-space:normal}}
 
 /* Match the contact card to the homepage hero cards. */
 .site-footer .closing-panel{background:linear-gradient(145deg,#191919 0%,#111 54%,#0d0d0d 100%)!important;background-image:linear-gradient(145deg,#191919 0%,#111 54%,#0d0d0d 100%)!important;border:1px solid #292929!important;border-radius:20px!important;box-shadow:inset 0 1px #ffffff0c,0 12px 32px #0003,0 0 25px #52d6f414!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
