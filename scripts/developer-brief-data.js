@@ -1,14 +1,14 @@
 window.developerBriefs = {
   bytetek: {
-    type: 'Developer project · Client website',
+    type: 'Developer project · Corporate website',
     title: 'BYTETEK Supply and Services OPC',
     subtitle: 'A corporate website for an engineering and technology services company.',
     description: 'The site introduces BYTETEK’s services and technical capabilities, presents selected work with photos and scope summaries, and offers a downloadable capability statement.',
-    role: 'I prepared the website preview for client review, organizing the company’s services, project examples, and capability statement into a responsive site.',
-    process: ['Organize the service and company information.', 'Present selected projects with photos and scope summaries.', 'Build responsive layouts with light and dark themes.', 'Share the Vercel preview for client review.'],
-    tools: 'HTML, CSS, JavaScript, a Python site builder, and Vercel for the review preview.',
-    status: 'Under client review.',
-    limitation: 'The official domain launch is pending client review.',
+    role: 'I organized the company’s services, project examples, and capability statement into a responsive website.',
+    process: ['Organize the service and company information.', 'Present selected projects with photos and scope summaries.', 'Build responsive layouts with light and dark themes.', 'Deploy a web preview.'],
+    tools: 'HTML, CSS, JavaScript, a Python site builder, and Vercel for hosting the preview.',
+    status: 'Web preview available.',
+    limitation: 'The official domain has yet to launch.',
     link: 'https://bytetek-website.vercel.app/',
     label: 'Web preview'
   },
