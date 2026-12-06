@@ -12,19 +12,23 @@ window.developerBriefs = {
     link: 'https://bytetek-website.vercel.app/',
     label: 'Web preview'
   },
-  plotline: {
-    type: 'Developer project · Frontend demo',
-    title: 'Plotline',
-    subtitle: 'A browser dashboard for projects, tasks, events, and focus time',
-    description: 'A browser-based workspace for organizing projects, tasks, people, events, and focus sessions. The current demo uses seeded sample data and saves changes in local browser storage.',
-    role: 'I directed the project, task, calendar, and focus views. I used AI tools for planning and coding, then reviewed and adjusted the implementation.',
-    process: ['Set up project and task records.', 'Build overview, project, calendar, and focus views.', 'Connect the interface to browser storage.', 'Add sample data so the demo has something to explore.'],
-    tools: 'React, TypeScript, Vite, Tailwind CSS, and Zustand. The demo saves sample data in this browser.',
-    status: 'Interactive front-end demo with sample data.',
-    limitation: 'Changes stay in this browser and do not sync between users.',
-    link: 'https://plotline-phi.vercel.app/',
-    label: 'Open live demo',
-    repo: 'https://github.com/jdpappdev/Plotline'
+  tantiya: {
+    type: 'Developer project · Construction estimating web app',
+    title: 'Tantiya',
+    subtitle: 'An offline-ready construction estimator for projects in the Philippines.',
+    description: 'Tantiya turns site measurements into material quantities and cost estimates in Philippine pesos. It includes eight calculators, an editable price book, and locally saved projects. Users can export a bill of quantities as a PDF or an editable Excel workbook.',
+    role: 'I defined the estimating workflow based on my construction experience, guided the AI-assisted development, and refined the branding and interface through hands-on review.',
+    process: [
+      'Map the workflow from site measurements to material quantities, pricing, and a bill of quantities.',
+      'Build eight calculators for common work, including concrete slabs, block walls, tiling, and painting.',
+      'Add editable peso rates, local project storage, and backup and restore.',
+      'Check the estimating and export workflow, then deploy the app to Cloudflare Pages.'
+    ],
+    tools: 'HTML, CSS, JavaScript, Node.js, esbuild, pdfmake, ExcelJS, GitHub Actions, and Cloudflare Pages.',
+    status: 'Live web app and standalone offline build available.',
+    limitation: 'The web app includes an editable sample project. The bundled prices are illustrative starter rates that users can replace with their own supplier quotes.',
+    link: 'https://tantiya.pages.dev/',
+    label: 'Live web app'
   },
   'assured-capture': {
     type: 'Developer project · Demonstration project',
