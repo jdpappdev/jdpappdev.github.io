@@ -53,6 +53,22 @@ if ('IntersectionObserver' in window) {
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) runningAnimations.forEach(animation => animation.cancel());
 });
+const workHeading = document.querySelector('.work-heading-svg');
+if (workHeading?.pauseAnimations && 'IntersectionObserver' in window) {
+  let visible = false;
+  function syncHeading() {
+    if (reducedMotion.matches) workHeading.setCurrentTime(0);
+    if (visible && !document.hidden && !reducedMotion.matches) workHeading.unpauseAnimations();
+    else workHeading.pauseAnimations();
+  }
+  syncHeading();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncHeading();
+  }).observe(workHeading);
+  reducedMotion.addEventListener('change', syncHeading);
+  document.addEventListener('visibilitychange', syncHeading);
+}
 const header = document.querySelector('.site-header');
 let headerFrame = 0;
 function updateHeader() {

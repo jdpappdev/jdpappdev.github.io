@@ -11,7 +11,9 @@
 .tracker-fields textarea { resize:vertical; }
 .tracker-controls :is(input,select):focus-visible,.tracker-fields :is(input,select,textarea):focus-visible { outline:2px solid #52d6f4;outline-offset:2px; }
 .tracker-controls .button { min-height:45px;display:inline-flex;align-items:center;justify-content:center; }
-.sample-section .table-wrap { border-radius:4px!important;background:#171b1c!important;background-image:none!important;border:1px solid #353e40!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important;transition:none!important;transform:none!important; }
+.tracker-scroll-hint { display: none; margin: 0 0 8px; color: #adbdbf; font-size: .8rem; }
+.sample-section .table-wrap:focus-visible { outline: 2px solid #52d6f4; outline-offset: 3px; }
+.sample-section .table-wrap { max-width: 100%; overflow-x: auto; border-radius:4px!important;background:#171b1c!important;background-image:none!important;border:1px solid #353e40!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important;transition:none!important;transform:none!important; }
 .sample-section .table-wrap:hover { transform:none!important;background-image:none!important; }
 .tracker-table { width:100%;min-width:850px;border-collapse:separate;border-spacing:0;table-layout:fixed; }
 .tracker-table th,.tracker-table td { text-align:left;vertical-align:middle;padding:11px 12px;border-bottom:1px solid #31393a; }
@@ -24,12 +26,12 @@
 .tracker-table thead th:nth-child(5) { width:17%; }
 .tracker-table thead th:nth-child(6) { width:25%; }
 .tracker-table thead th:nth-child(7) { width:9%; }
-.tracker-table tbody tr { background:#171b1c;transition:background-color .2s ease; }
-.tracker-table tbody tr:hover,.tracker-table tbody tr:focus-within { background:#242c2d; }
+.tracker-table tbody tr { --tracker-row-background:#171b1c;background:var(--tracker-row-background);transition:background-color .2s ease; }
+.tracker-table tbody tr:hover,.tracker-table tbody tr:focus-within { --tracker-row-background:#242c2d; }
 .tracker-table tbody tr:last-child > * { border-bottom:0; }
 .tracker-table tbody th { min-width:0!important;padding-left:14px;border-left:2px solid transparent;background:transparent!important;color:#eef3f2!important;font:600 .82rem/1.35 var(--sans);overflow-wrap:anywhere; }
 .tracker-table tbody tr:hover th,.tracker-table tbody tr:focus-within th { border-left-color:#52d6f4; }
-.tracker-table td { min-width:0!important;color:#c9d0d0;font-size:.78rem;line-height:1.4;white-space:normal; }
+.tracker-table td { min-width:0!important;color:#c9d0d0;font-size:.78rem;line-height:1.4;white-space:normal;overflow-wrap:anywhere; }
 .tracker-table td:nth-child(3),.tracker-table td:nth-child(4) { font-variant-numeric:tabular-nums;white-space:nowrap;color:#e2e7e6; }
 .tracker-table td:nth-child(6) { min-width:0;max-width:none;color:#bfc8c7; }
 .tracker-table td:last-child { min-width:0!important; }
@@ -58,49 +60,21 @@
 .tracker-delete { margin-right:auto;background:transparent;border:0;color:#e8b78a;text-decoration:underline;cursor:pointer; }
 .tracker-dialog-actions .button { cursor:pointer; }
 @media(max-width:700px) { .tracker-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } .tracker-fields { grid-template-columns:1fr; } .tracker-wide { grid-column:auto; } .tracker-controls label:nth-child(2) { flex:1 1 150px; } .tracker-controls .button { width:100%; } }
-@media(max-width:900px) {
-  .sample-section .table-wrap { border: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible !important; }
-  .tracker-table { min-width: 0; display: block; }
-  .tracker-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .tracker-table tbody { display: grid; gap: 14px; }
-  .tracker-table tbody tr,
-  .tracker-table tbody tr:nth-child(even) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 16px;
-    padding: 16px;
-    background: #1a1e1f;
-    border: 1px solid #41494a;
-    border-radius: 10px;
-  }
-  .tracker-table tbody tr:hover,
-  .tracker-table tbody tr:focus-within { background: #222829; }
-  .tracker-table tbody th,
-  .tracker-table tbody td { display: block; min-width: 0 !important; padding: 0; border: 0; overflow-wrap: anywhere; }
-  .tracker-table tbody th {
-    grid-column: 1 / -1;
-    padding: 0 0 10px;
-    border-bottom: 1px solid #3c4344;
-    font-size: 1rem !important;
-    background: transparent !important;
-  }
-  .tracker-table tbody td { font-size: .85rem; }
-  .tracker-table tbody td::before {
-    content: attr(data-label);
-    display: block;
-    margin-bottom: 4px;
-    color: #a5b7b7;
-    font-size: .67rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .07em;
-  }
-  .tracker-table tbody td:nth-child(6),
-  .tracker-table tbody td:last-child { grid-column: 1 / -1; }
-  .tracker-table tbody td:last-child { padding-top: 10px; border-top: 1px solid #3c4344; text-align: right; }
-  .tracker-table tbody td:last-child::before { display: none; }
-  .tracker-table tbody td button { min-height: 44px; min-width: 64px; }
-  .tracker-table tbody tr:hover th,
-  .tracker-table tbody tr:focus-within th { border-left: 0; }
+@media(max-width: 793px) {
+  .tracker-scroll-hint { display: block; }
+}
+@media(max-width: 902px) {
+  .sample-section .table-wrap { scroll-padding-inline-start: 126px; }
+  .tracker-table { min-width: 740px; }
+  .tracker-table :is(th, td) { padding-inline: 9px; }
+  .tracker-table thead th:nth-child(1) { width: 17%; }
+  .tracker-table thead th:nth-child(2) { width: 14%; }
+  .tracker-table thead th:nth-child(3) { width: 11%; }
+  .tracker-table thead th:nth-child(4),.tracker-table thead th:nth-child(7) { width: 9%; }
+  .tracker-table thead th:nth-child(5) { width: 16%; }
+  .tracker-table thead th:nth-child(6) { width: 24%; }
+  .tracker-table tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
+  .tracker-table tbody th { background: var(--tracker-row-background) !important; }
+  .tracker-table td button { min-height: 44px; min-width: 44px; }
 }
 @media(prefers-reduced-motion:reduce) { .tracker-table tbody tr,.tracker-table td button { transition:none; } }

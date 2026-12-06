@@ -68,18 +68,17 @@
     visible.forEach(task => {
       const row = document.createElement('tr');
       const name = cell(row, task.title, 'th'); name.scope = 'row';
-      const owner = cell(row, task.owner); owner.dataset.label = 'Owner';
-      const follow = cell(row, formatDate(task.follow)); follow.dataset.label = 'Follow up';
+      cell(row, task.owner);
+      cell(row, formatDate(task.follow));
       const due = cell(row, formatDate(task.due));
-      due.dataset.label = 'Due';
       if (task.state !== 'Done' && task.due < today) due.classList.add('tracker-overdue');
-      const state = cell(row, ''); state.dataset.label = 'Status';
+      const state = cell(row, '');
       const badge = document.createElement('span');
       badge.className = `tracker-state tracker-state--${task.state.toLowerCase().replaceAll(' ', '-')}`;
       badge.textContent = task.state;
       state.append(badge);
-      const next = cell(row, task.next); next.dataset.label = 'Next action';
-      const actions = cell(row, ''); actions.dataset.label = 'Action';
+      cell(row, task.next);
+      const actions = cell(row, '');
       const edit = document.createElement('button');
       edit.type = 'button'; edit.textContent = 'Edit'; edit.dataset.edit = task.id;
       edit.setAttribute('aria-label', `Edit ${task.title}`);

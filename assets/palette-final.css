@@ -282,10 +282,10 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 .bento-path{position:relative;isolation:isolate;overflow:hidden}
 .bento-path::before{content:'';position:absolute;z-index:0;inset:-8px;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:cover;filter:blur(5px);opacity:.7;transform:scaleX(-1) scale(1.025);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
 .bento-path::after{content:'';position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,8,8,.96) 0%,rgba(8,8,8,.86) 42%,rgba(8,8,8,.58) 100%),linear-gradient(0deg,rgba(8,8,8,.72),transparent 68%)}
-.bento-path.path-coordination::before{background-image:url('/assets/Cyan-lit%20hands%20planning%20a%20project-2.webp')}
-.bento-path.path-developer::before{background-image:url('/assets/Cyan-lit%20hands%20coding-1.webp')}
-.bento-path.path-creative::before{background-image:url('/assets/Hands%20Creating%20Digital%20Art-4.webp')}
-.bento-path.path-research::before{background-image:url('/assets/Cyan-lit%20hands%20writing%20beside%20a%20laptop-3.webp')}
+.bento-path.path-coordination::before{background-image:url('/assets/responsive/Cyan-lit%20hands%20planning%20a%20project-2-640.webp')}
+.bento-path.path-developer::before{background-image:url('/assets/responsive/Cyan-lit%20hands%20coding-1-640.webp')}
+.bento-path.path-creative::before{background-image:url('/assets/responsive/Hands%20Creating%20Digital%20Art-4-640.webp')}
+.bento-path.path-research::before{background-image:url('/assets/responsive/Cyan-lit%20hands%20writing%20beside%20a%20laptop-3-640.webp')}
 .bento-path>:not(.path-icon){position:relative;z-index:1}
 .bento-path .path-icon{z-index:2}
 .bento-path:hover::before,.bento-path:focus-visible::before{opacity:.86;transform:scaleX(-1) scale(1.06)}
@@ -991,8 +991,9 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 .closing-panel .contact-jade-button:hover,.closing-panel .contact-jade-button:focus-visible,.closing-panel .contact-jade-button:active{transform:none!important}
 .closing-panel .contact-jade-animation{position:absolute;left:50%;top:50%;display:block;width:112px;height:72px;overflow:visible;transform:translate(-50%,-50%) scale(5);transform-origin:center}
 .closing-panel .contact-jade-animation[hidden],.closing-panel .contact-jade-fallback[hidden]{display:none!important}
-.closing-panel .contact-jade-fallback{font-size:.88rem;line-height:1.2}
-.closing-panel .contact-jade-button.is-fallback{width:112px;min-width:112px;min-height:48px!important;height:48px;padding:12px 20px!important}
+.closing-panel .contact-jade-button{justify-content:center}
+.closing-panel .contact-jade-fallback{padding:.55em .9em;border:1px solid currentColor;border-radius:999px;font-size:.88rem;line-height:1.2}
+@media(prefers-reduced-motion:reduce){.closing-panel .contact-jade-animation{visibility:hidden}}
 @media(max-width:700px){.closing-panel{padding:24px!important}.closing-panel .closing-content{align-items:flex-start;flex-direction:column;gap:8px}.closing-panel .closing-content h2{font-size:clamp(1.8rem,6vw,2.15rem)!important}.closing-panel .contact-jade-button{align-self:center}}
 @media(max-width:620px){.closing-panel .contact-jade-button{width:150px;min-width:150px;min-height:47px!important;height:47px}.closing-panel .contact-jade-animation{transform:translate(-50%,-50%) scale(3.75)}}
 .closing-panel > p:not(.eyebrow) { max-width: 52ch; margin-bottom: 20px !important; font-size: .9rem !important; line-height: 1.7 !important; }
@@ -1259,28 +1260,7 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 }
 @media (prefers-reduced-motion: reduce) { .image-study-card:hover, .image-study-card:focus-within { translate: none; } }
 
-/* Layer comparison backgrounds behind each square image frame. */
-.image-study-compare::before,
-.image-study-compare::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  filter: blur(14px) brightness(.62) saturate(.82);
-  pointer-events: none;
-}
-.image-study-compare::before {
-  background-image: var(--source-image);
-  clip-path: inset(0 0 calc(100% - var(--split)) 0);
-}
-.image-study-compare::after {
-  z-index: 1;
-  background-image: var(--result-image);
-  clip-path: inset(var(--split) 0 0 0);
-}
+/* Opaque images fill the frame and only the two visible layers are clipped. */
 .image-study-compare > img { z-index: 2; width: 100%; height: 100%; object-fit: cover; object-position: center; background: transparent; }
 .image-study-grip { width: 32px; height: 22px; color: #071014; background: #52d6f4; border: 1px solid #a8efff; box-shadow: 0 2px 9px #0009; font-size: .78rem; }
 
@@ -1442,7 +1422,7 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(rgba(7, 9, 11, .48), rgba(7, 9, 11, .48)), var(--result-image) center 75% / cover no-repeat;
+  background: linear-gradient(rgba(7, 9, 11, .48), rgba(7, 9, 11, .48)), var(--result-image, none) center 75% / cover no-repeat;
   filter: blur(5px);
   transform: scale(1.06);
   opacity: .62;
@@ -1485,6 +1465,10 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 }
 .portfolio-case-study .lede { max-width: 68ch; margin: 0; }
 .portfolio-case-study-art { width: clamp(160px, 23vw, 280px); aspect-ratio: 1; justify-self: center; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-case-study-intro { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-case-study-art { display: none; }
+}
 @media (max-width: 700px) {
   .portfolio-case-study-intro { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .portfolio-case-study-art { width: min(52vw, 200px); }
