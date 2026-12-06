@@ -49,6 +49,20 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.08 });
   document.querySelectorAll('.bento-path, .case-card, .proof-card, .section-head, .closing-panel').forEach(element => observer.observe(element));
+
+  const workLink = document.querySelector('.work-explore-link');
+  if (workLink && window.matchMedia('(hover: none)').matches && !reducedMotion.matches) {
+    const workLinkObserver = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.65) return;
+      workLinkObserver.disconnect();
+      if (reducedMotion.matches) return;
+      workLink.classList.add('is-pulsing');
+      const clearPulse = () => workLink.classList.remove('is-pulsing');
+      workLink.addEventListener('animationend', clearPulse, { once: true });
+      workLink.addEventListener('animationcancel', clearPulse, { once: true });
+    }, { threshold: 0.65 });
+    workLinkObserver.observe(workLink);
+  }
 }
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) runningAnimations.forEach(animation => animation.cancel());

@@ -1008,6 +1008,9 @@ main:has(+ .site-footer .work-explore) > :is(.section, .section-tight):last-chil
     animation: work-link-heartbeat .72s ease-in-out;
   }
 }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .work-explore-link.is-pulsing { animation: work-link-heartbeat .72s ease-in-out; }
+}
 @keyframes work-link-heartbeat {
   0%, 34%, 100% { scale: 1; }
   18% { scale: 1.08; }
