@@ -50,8 +50,6 @@ p,.lede,.small-note,.side-note,.case-body p,.proof-card p{color:#B5B5B5}
 .button.primary:hover{background:#52D6F4!important;border-color:#52D6F4!important;color:#fff!important}
 .button.secondary{color:#F5F5F5!important;border-color:#353535!important;background:transparent!important}
 .button.secondary:hover{background:#202020!important;border-color:#52D6F4!important;color:#fff!important}
-.intro-panel .button.secondary{color:#F5F5F5!important;border-color:#353535!important;background:transparent!important}
-.intro-panel .button.secondary:hover{background:#202020!important;border-color:#52D6F4!important;color:#fff!important}
 
 .work-paths{background:#0B0B0B!important;border-color:#292929!important}
 .work-paths .section-head h2,.work-paths .section-head>p{color:#F5F5F5!important}
