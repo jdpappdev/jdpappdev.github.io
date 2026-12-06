@@ -1403,8 +1403,7 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
 .about-story-section.section { padding-block:clamp(30px,3.6vw,46px); }
 .about-team-section.section {
   padding-block: 0;
-  background: var(--paper);
-  border-block: 1px solid var(--line);
+  border-block-start: 1px solid var(--line);
 }
 .about-team-section > .wrap { padding-block: clamp(16px, 3vw, 32px); }
 .about-story-grid { display:grid;grid-template-columns:minmax(0,1.4fr) minmax(255px,.6fr);align-items:center;gap:clamp(24px,3vw,40px); }
@@ -1496,6 +1495,8 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
 
 .bento-home > .about-strip > div:last-child p { max-width: 65ch; margin: 0; }
 .bento-home > .about-strip { position: relative; z-index: 1; }
+.bento-home > .about-strip > div:first-child { container-type: inline-size; }
+.bento-home > .about-strip h2 { font-size: clamp(1rem, 7cqi, 1.8rem); }
 .bento-home > .about-strip > div:last-child .button { position: relative; z-index: 2; margin-top: 22px; }
 
 /* Portfolio case study */
