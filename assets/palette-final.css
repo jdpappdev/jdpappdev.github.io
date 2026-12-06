@@ -1404,7 +1404,7 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
   padding-block: 0;
   border-block-start: 1px solid var(--line);
 }
-.about-team-section > .wrap { padding-block: clamp(16px, 3vw, 32px); }
+.about-team-section > .wrap { padding-block-start: clamp(16px, 3vw, 32px); }
 .about-story-grid { display:grid;grid-template-columns:minmax(0,1.4fr) minmax(255px,.6fr);align-items:center;gap:clamp(24px,3vw,40px); }
 .about-story-grid > * { min-width:0; }
 .about-story-grid > div { max-width:none; }
