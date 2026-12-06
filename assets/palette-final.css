@@ -988,7 +988,6 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 .closing-panel h2 { max-width: 16ch; margin-bottom: 14px !important; font-size: clamp(2rem, 3.4vw, 2.8rem) !important; line-height: 1.14 !important; }
 .work-explore { display: flex; justify-content: center; padding-block: clamp(14px, 2vw, 24px); text-align: center; }
 .site-footer:has(> .wrap > .work-explore) { padding-block-start: 0; }
-.contact-page .contact-below:has(> .work-explore) { padding-block: 0; }
 main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):last-of-type { padding-block-end: 0; }
 .work-explore-link {
   display: inline-flex;
