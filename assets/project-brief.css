@@ -24,10 +24,19 @@ body.project-brief-open::before { content:"";position:fixed;inset:0;z-index:1000
 .project-brief__close:hover { border-color:#52d6f4;color:#52d6f4 }
 .project-brief__body { overflow:auto;padding:22px;overscroll-behavior:contain;touch-action:pan-y }
 .project-brief__loading { padding:42px 10px;text-align:center;color:#d0d0d0 }
-.website-showcase-grid .case-card { overflow: hidden; }
-.website-showcase-grid .showcase-preview { width: 100%; height: auto; display: block; }
 .project-recording::backdrop { background: rgb(5 7 8 / .84); }
-.project-recording .project-brief__eyebrow { min-width: 0; }
+.project-recording__dismiss {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  z-index: 1;
+  margin: 0;
+}
+.project-recording__dismiss .project-brief__close {
+  width: 44px;
+  min-height: 44px;
+  background: rgb(8 9 10 / .88);
+}
 .project-recording video { display: block; width: 100%; max-height: 72vh; aspect-ratio: 16 / 9; background: #08090a; }
 .project-brief__body .detail-hero { padding:0;border:0 }
 .project-brief__body .detail-grid { grid-template-columns:minmax(0,1.1fr) minmax(180px,.8fr);gap:22px;align-items:center }

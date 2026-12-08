@@ -1,7 +1,7 @@
 (() => {
   const { escapeHTML, safeURL } = window.ProjectBriefSafety;
   const projectTriggers = document.querySelectorAll(
-    '.case-card [data-project-brief], .creative-card .button-row [data-creative-brief]'
+    '.selected-projects-grid [data-project-brief], .creative-card .button-row [data-creative-brief]'
   );
   if (!projectTriggers.length) return;
 
