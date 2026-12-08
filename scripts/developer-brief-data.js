@@ -1,4 +1,32 @@
 window.developerBriefs = {
+  'avelin-row': {
+    type: 'Independent concept · Salon website',
+    title: 'Avelin Row',
+    subtitle: 'A salon website concept for a fictional Quezon City studio.',
+    description: 'Explore the studio, compare haircut examples, browse stylist profiles, and plan a sample visit.',
+    role: 'I adapted TechUptodate’s Scissor layout for Avelin Row, shaping the studio identity, service copy, and visual direction.',
+    process: ['Create a salon identity and organize its services.', 'Adapt the layouts for editorial images, stylist profiles, and haircut comparisons.', 'Connect services to a visit planner that previews a local draft.'],
+    tools: 'React, Vite, and Framer Motion.',
+    status: 'Live website preview and recorded walkthrough available.',
+    limitation: 'The salon and its content are fictional. The visit planner creates a local draft.',
+    link: 'https://avelin-row.vercel.app/',
+    label: 'Live preview',
+    repo: 'https://github.com/jdpappdev/avelin-row'
+  },
+  'mara-velasco': {
+    type: 'Independent concept · Creative portfolio',
+    title: 'Mara Velasco',
+    subtitle: 'A portfolio concept for a fictional Manila brand designer and art director.',
+    description: 'Three case studies cover packaging, campaign art direction, and web design. The homepage image stack opens into a gallery of selected work.',
+    role: 'I shaped Mara’s profile, wrote the portfolio and case-study copy, and used AI tools to create visual assets for the concept.',
+    process: ['Define the designer’s profile, services, and body of work.', 'Write and illustrate three concept case studies.', 'Adapt the layout for the animated work gallery and responsive project pages.'],
+    tools: 'React, Vite, and CSS motion.',
+    status: 'Live website preview and recorded walkthrough available.',
+    limitation: 'The profile and case studies are fictional. The inquiry form previews a draft in the browser.',
+    link: 'https://mara-velasco.vercel.app/',
+    label: 'Live preview',
+    repo: 'https://github.com/jdpappdev/mara-velasco'
+  },
   bytetek: {
     type: 'Developer project · Corporate website',
     title: 'BYTETEK Supply and Services OPC',

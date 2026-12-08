@@ -1,7 +1,7 @@
 (() => {
   const { escapeHTML, safeURL } = window.ProjectBriefSafety;
   const projectTriggers = document.querySelectorAll(
-    '.selected-projects-grid [data-project-brief], .creative-card .button-row [data-creative-brief]'
+    '.case-card [data-project-brief], .creative-card .button-row [data-creative-brief]'
   );
   if (!projectTriggers.length) return;
 
@@ -81,4 +81,32 @@
 
   closeButton.addEventListener('click', closeBrief);
   dialog.addEventListener('close', () => document.body.classList.remove('project-brief-open'));
+})();
+
+(() => {
+  const dialog = document.querySelector('[data-recording-dialog]');
+  if (!dialog?.showModal) return;
+
+  const title = dialog.querySelector('[data-recording-title]');
+  const player = dialog.querySelector('video');
+  let activeLink;
+
+  document.querySelectorAll('a[data-recording]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activeLink = link;
+      title.textContent = link.dataset.recording;
+      player.src = link.href;
+      dialog.showModal();
+    });
+  });
+
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    activeLink?.focus({ preventScroll: true });
+  });
 })();
