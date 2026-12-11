@@ -32,17 +32,36 @@
     tasks = Array.isArray(saved) && saved.every(item => item && typeof item.id === 'string') ? saved : newSamples();
   } catch { tasks = newSamples(); }
 
-  function save() {
-    try { localStorage.setItem(key, JSON.stringify(tasks)); }
-    catch { status.textContent = 'Changes are available until you close this tab. Browser storage is unavailable.'; }
+  function save(message = '') {
+    try {
+      localStorage.setItem(key, JSON.stringify(tasks));
+      status.textContent = message;
+    } catch {
+      status.textContent = `${message} Changes will be lost when you reload. Browser storage is unavailable.`.trim();
+    }
   }
+  let generatedId = 0;
+  const newTaskId = () => crypto.randomUUID?.() || `task-${Date.now()}-${generatedId++}`;
+  const savedIds = new Set(tasks.map(task => task.id));
+  const seenIds = new Set();
+  let repairedIds = false;
+  for (const task of tasks) {
+    if (!task.id || seenIds.has(task.id)) {
+      do { task.id = newTaskId(); } while (savedIds.has(task.id));
+      savedIds.add(task.id);
+      repairedIds = true;
+    }
+    seenIds.add(task.id);
+  }
+
   const oldSample = tasks.find(task => task.id === 'sample-3');
   if (oldSample?.title === 'Confirm draft review owner' &&
       oldSample.next === 'Ask the project lead to assign a review owner.') {
     oldSample.title = 'Draft review';
     oldSample.next = 'Assign a reviewer so work can begin.';
-    save();
+    repairedIds = true;
   }
+  if (repairedIds) save();
   const cell = (row, text, tag = 'td') => {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -90,6 +109,7 @@
   }
   function open(task) {
     form.reset();
+    form.elements.follow.setCustomValidity('');
     form.elements.id.value = task?.id || '';
     for (const name of ['title', 'owner', 'follow', 'due', 'state', 'next']) {
       form.elements[name].value = task?.[name] || (name === 'state' ? 'Scheduled' : '');
@@ -115,25 +135,28 @@
       form.elements.follow.reportValidity();
       return;
     }
-    const task = { id: data.id || (crypto.randomUUID?.() || `task-${Date.now()}`), ...data };
+    const task = { ...data, id: data.id || newTaskId() };
     const index = tasks.findIndex(item => item.id === task.id);
     if (index < 0) tasks.push(task); else tasks[index] = task;
-    save(); dialog.close(); render();
-    status.textContent = index < 0 ? 'Task added.' : 'Task updated.';
+    save(index < 0 ? 'Task added.' : 'Task updated.');
+    dialog.close();
+    render();
   });
-  form.elements.follow.addEventListener('input', () => form.elements.follow.setCustomValidity(''));
+  for (const name of ['follow', 'due']) {
+    form.elements[name].addEventListener('input', () => form.elements.follow.setCustomValidity(''));
+  }
   $('[data-delete-task]').addEventListener('click', () => {
     const task = tasks.find(item => item.id === form.elements.id.value);
     if (!task || !confirm(`Delete “${task.title}”?`)) return;
     tasks = tasks.filter(item => item.id !== task.id);
-    save(); dialog.close(); render(); status.textContent = 'Task deleted.';
+    save('Task deleted.'); dialog.close(); render();
   });
   for (const selector of ['[data-task-search]', '[data-task-filter]']) {
     $(selector).addEventListener('input', render);
   }
   $('[data-reset-sample]').addEventListener('click', () => {
     if (!confirm('Replace all current tasks with the six practice tasks?')) return;
-    tasks = newSamples(); save(); render(); status.textContent = 'Practice tasks restored.';
+    tasks = newSamples(); save('Practice tasks restored.'); render();
   });
   render();
 })();

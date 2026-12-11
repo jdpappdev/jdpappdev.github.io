@@ -10,8 +10,7 @@ window.developerBriefs = {
     status: 'Live website preview and recorded walkthrough available.',
     limitation: 'The salon and its content are fictional. The visit planner creates a local draft.',
     link: 'https://avelin-row.vercel.app/',
-    label: 'Live preview',
-    repo: 'https://github.com/jdpappdev/avelin-row'
+    label: 'Live preview'
   },
   'mara-velasco': {
     type: 'Independent concept · Creative portfolio',
@@ -24,8 +23,7 @@ window.developerBriefs = {
     status: 'Live website preview and recorded walkthrough available.',
     limitation: 'The profile and case studies are fictional. The inquiry form previews a draft in the browser.',
     link: 'https://mara-velasco.vercel.app/',
-    label: 'Live preview',
-    repo: 'https://github.com/jdpappdev/mara-velasco'
+    label: 'Live preview'
   },
   bytetek: {
     type: 'Developer project · Corporate website',

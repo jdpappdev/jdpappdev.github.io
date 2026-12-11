@@ -12,7 +12,7 @@ window.creativeBriefs = {
     tools: 'AI image and video generation, visual references, and editing/post-production.',
     status: 'Completed independent short with a public film link.',
     limitation: '',
-    link: 'https://youtu.be/Sfsyqtg5oBE',
+    link: 'https://www.youtube.com/watch?v=Sfsyqtg5oBE',
     label: 'Watch the film'
   },
   'baby-zoo-buddies': {
@@ -28,7 +28,7 @@ window.creativeBriefs = {
     tools: 'AI image and video generation, prompt writing, and editing.',
     status: 'Independent short-form creative series with public shorts.',
     limitation: '',
-    link: 'https://youtube.com/shorts/rB1tYlfD7zo',
+    link: 'https://www.youtube.com/shorts/rB1tYlfD7zo',
     label: 'Watch a short'
   },
   'twiglo-animations': {
@@ -44,7 +44,7 @@ window.creativeBriefs = {
     tools: 'AI image and video generation, character references, prompt writing, and editing.',
     status: 'Independent short-form animation collection with public examples.',
     limitation: '',
-    link: 'https://youtube.com/shorts/x0XJG2scdpc?si=XSHNBgg-HPJquaKw',
+    link: 'https://www.youtube.com/shorts/x0XJG2scdpc',
     label: 'Watch a short'
   },
   'lina-and-noah': {
@@ -60,9 +60,9 @@ window.creativeBriefs = {
     tools: 'AI character, image, video, and music generation, visual direction, and editing.',
     status: 'Original series in development with public short examples and a soundtrack film.',
     limitation: '',
-    link: 'https://youtube.com/shorts/gbe9ZD2xFYE',
+    link: 'https://www.youtube.com/shorts/gbe9ZD2xFYE',
     label: 'Watch a short',
-    extra: 'https://youtube.com/shorts/QR7AbTMbuoM?si=M56vV9ZCbLwiFQhg',
+    extra: 'https://www.youtube.com/shorts/QR7AbTMbuoM',
     extraLabel: 'Soundtrack film'
   }
 };

@@ -22,12 +22,6 @@
   const closeButton = dialog.querySelector('.project-brief__close');
   let lastTrigger = null;
 
-  function closeBrief() {
-    dialog.close();
-    document.body.classList.remove('project-brief-open');
-    lastTrigger?.focus();
-  }
-
   function renderBrief(project, isDeveloper) {
     const hero = document.createElement('section');
     hero.className = 'detail-hero';
@@ -74,13 +68,12 @@
       const isDeveloper = Boolean(trigger.dataset.projectBrief);
       dialog.classList.toggle('project-brief--developer', isDeveloper);
       renderBrief(project, isDeveloper);
-      document.body.classList.add('project-brief-open');
-      dialog.show();
+      dialog.showModal();
     });
   });
 
-  closeButton.addEventListener('click', closeBrief);
-  dialog.addEventListener('close', () => document.body.classList.remove('project-brief-open'));
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => lastTrigger?.focus({ preventScroll: true }));
 })();
 
 (() => {
