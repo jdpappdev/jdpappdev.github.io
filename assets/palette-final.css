@@ -1400,11 +1400,21 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
 
 /* About page portrait. */
 .about-story-section.section { padding-block:clamp(30px,3.6vw,46px); }
+.about-team-section,
+.about-team-section + .portfolio-case-study {
+  --about-divider-space: clamp(16px, 2vw, 24px);
+}
 .about-team-section.section {
-  padding-block: 0;
+  padding-block: 0 var(--about-divider-space);
   border-block-start: 1px solid var(--line);
 }
 .about-team-section > .wrap { padding-block-start: clamp(16px, 3vw, 32px); }
+.about-team-section + .portfolio-case-study { padding-block-start: var(--about-divider-space); }
+@media (min-width: 1120px) and (prefers-reduced-motion: no-preference) {
+  /* Allow for the transparent space at the top of the illustration. */
+  .about-team-section.section { padding-block-end: calc(var(--about-divider-space) + 16px); }
+  .about-team-section + .portfolio-case-study { padding-block-start: calc(var(--about-divider-space) - 16px); }
+}
 .about-story-grid { display:grid;grid-template-columns:minmax(0,1.4fr) minmax(255px,.6fr);align-items:center;gap:clamp(24px,3vw,40px); }
 .about-story-grid > * { min-width:0; }
 .about-story-grid > div { max-width:none; }
