@@ -1506,7 +1506,7 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
 .bento-home > .about-strip { position: relative; z-index: 1; }
 .bento-home > .about-strip > div:first-child { container-type: inline-size; }
 .bento-home > .about-strip h2 { font-size: clamp(1rem, 7cqi, 1.8rem); }
-.bento-home > .about-strip > div:last-child .button { position: relative; z-index: 2; margin-top: 22px; }
+.bento-home > .about-strip > div:last-child .button-row { position: relative; z-index: 2; margin-top: 22px; }
 
 /* Portfolio case study */
 .portfolio-case-study .section-head { margin-bottom: 10px; }
