@@ -23,6 +23,7 @@
   const sort = $('[data-task-sort]');
   const addTask = $('[data-add-task]');
   const clearFilters = $('[data-clear-filters]');
+  const tableToggle = $('[data-table-toggle]');
   const viewButtons = [...root.querySelectorAll('[data-task-view]')];
   let currentView = 'all';
   const dateAt = (offset) => {
@@ -140,6 +141,7 @@
       const name = cell(row, task.title, 'th'); name.scope = 'row';
       const priority = priorityFor(task);
       appendNote(name, `${priority} priority`, `tracker-task-note tracker-priority--${priority.toLowerCase()}`);
+      appendNote(name, task.next, 'tracker-compact-only tracker-compact-next');
       cell(row, task.owner);
       const follow = cell(row, formatDate(task.follow));
       if (followDue) {
@@ -160,6 +162,9 @@
       edit.type = 'button'; edit.textContent = 'Edit'; edit.dataset.edit = task.id;
       edit.setAttribute('aria-label', `Edit ${task.title}`);
       actions.append(edit);
+      const compactEdit = edit.cloneNode(true);
+      compactEdit.className = 'tracker-compact-only tracker-compact-edit';
+      state.append(compactEdit);
       rows.append(row);
     });
     body.replaceChildren(rows);
@@ -181,6 +186,11 @@
     form.elements.title.focus();
   }
   addTask.addEventListener('click', () => open());
+  tableToggle.addEventListener('click', () => {
+    const fullTable = root.toggleAttribute('data-full-table');
+    tableToggle.textContent = fullTable ? 'Show compact table' : 'Show full table';
+    $('#tracker-table-region').scrollLeft = 0;
+  });
   body.addEventListener('click', event => {
     const button = event.target.closest('[data-edit]');
     if (button) open(tasks.find(task => task.id === button.dataset.edit));
@@ -201,7 +211,9 @@
     if (index < 0) tasks.push(task); else tasks[index] = task;
     dialog.close();
     render();
-    const edit = [...body.querySelectorAll('[data-edit]')].find(button => button.dataset.edit === task.id);
+    const edit = [...body.querySelectorAll('[data-edit]')].find(button => (
+      button.dataset.edit === task.id && button.getClientRects().length > 0
+    ));
     const message = index < 0 ? 'Task added.' : 'Task updated.';
     save(edit ? message : `${message} It is hidden by the current filters.`);
     if (index >= 0) (edit || addTask).focus({ preventScroll: true });

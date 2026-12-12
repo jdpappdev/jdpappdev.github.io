@@ -23,7 +23,6 @@
 .project-brief__close { width:40px;padding:0;font-size:1.35rem }
 .project-brief__close:hover { border-color:#52d6f4;color:#52d6f4 }
 .project-brief__body { overflow:auto;padding:22px;overscroll-behavior:contain;touch-action:pan-y }
-.project-brief__loading { padding:42px 10px;text-align:center;color:#d0d0d0 }
 .project-recording::backdrop { background: rgb(5 7 8 / .84); }
 .project-recording__dismiss {
   position: absolute;

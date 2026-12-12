@@ -27,6 +27,7 @@
 .tracker-fields textarea { resize:vertical; }
 .tracker-controls :is(input,select):focus-visible,.tracker-fields :is(input,select,textarea):focus-visible { outline:2px solid #52d6f4;outline-offset:2px; }
 .tracker-controls .button { min-height:45px;display:inline-flex;align-items:center;justify-content:center; }
+.tracker-table-toggle, .tracker-compact-only { display:none; }
 .tracker-scroll-hint { display: none; margin: 0 0 8px; color: #adbdbf; font-size: .8rem; }
 .sample-section .table-wrap:focus-visible { outline: 2px solid #52d6f4; outline-offset: 3px; }
 .sample-section .table-wrap { max-width: 100%; overflow-x: auto; border-radius:4px!important;background:#171b1c!important;background-image:none!important;border:1px solid #353e40!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important;transition:none!important;transform:none!important; }
@@ -104,5 +105,20 @@
   .tracker-table tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; }
   .tracker-table tbody th { background: var(--tracker-row-background) !important; }
   .tracker-table td button { min-height: 44px; min-width: 44px; }
+}
+@media(max-width:700px) {
+  .tracker-table-toggle { display:inline-flex; align-items:center; min-height:44px; margin-block-end:8px; }
+  [data-practice-tracker]:not([data-full-table]) .tracker-scroll-hint,
+  [data-practice-tracker]:not([data-full-table]) .tracker-table tr > :not(:first-child, :nth-child(5)),
+  [data-practice-tracker]:not([data-full-table]) .tracker-full-only { display:none; }
+  [data-practice-tracker]:not([data-full-table]) .table-wrap { scroll-padding-inline-start:0; }
+  [data-practice-tracker]:not([data-full-table]) .tracker-table { min-width:0; }
+  [data-practice-tracker]:not([data-full-table]) .tracker-table tr > :first-child { position:static; width:auto; }
+  [data-practice-tracker]:not([data-full-table]) .tracker-table thead th:nth-child(5) { width:122px; }
+  [data-practice-tracker]:not([data-full-table]) .tracker-table tbody :is(th, td) { vertical-align:top; }
+  [data-practice-tracker]:not([data-full-table]) .tracker-table .tracker-state { white-space:normal; }
+  [data-practice-tracker]:not([data-full-table]) .tracker-compact-only { display:block; }
+  .tracker-compact-next { margin-block-start:8px; color:#c9d0d0; font-size:.78rem; font-weight:400; line-height:1.45; }
+  .tracker-compact-edit { margin-block-start:8px; }
 }
 @media(prefers-reduced-motion:reduce) { .tracker-table tbody tr,.tracker-table td button { transition:none; } }

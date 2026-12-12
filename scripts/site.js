@@ -27,46 +27,20 @@ document.querySelectorAll('[data-year]').forEach((node) => {
   node.textContent = String(new Date().getFullYear());
 });
 
-// Progressive enhancement: content is visible even without animation support.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const runningAnimations = new Set();
-function enter(element, delay = 0) {
-  if (reducedMotion.matches || !element.animate) return;
-  const animation = element.animate([
-    { opacity: 0.35, translate: '0 18px' },
-    { opacity: 1, translate: '0 0' }
-  ], { duration: 560, delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'none' });
-  runningAnimations.add(animation);
-  animation.finished.catch(() => {}).finally(() => runningAnimations.delete(animation));
+const workLink = document.querySelector('.work-explore-link');
+if (workLink && 'IntersectionObserver' in window && window.matchMedia('(hover: none)').matches && !reducedMotion.matches) {
+  const workLinkObserver = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < 0.65) return;
+    workLinkObserver.disconnect();
+    if (reducedMotion.matches) return;
+    workLink.classList.add('is-pulsing');
+    const clearPulse = () => workLink.classList.remove('is-pulsing');
+    workLink.addEventListener('animationend', clearPulse, { once: true });
+    workLink.addEventListener('animationcancel', clearPulse, { once: true });
+  }, { threshold: 0.65 });
+  workLinkObserver.observe(workLink);
 }
-document.querySelectorAll('.profile-panel, .intro-panel, .experience-panel').forEach((element, index) => enter(element, index * 65));
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      enter(entry.target);
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.bento-path, .case-card, .proof-card, .section-head, .closing-panel').forEach(element => observer.observe(element));
-
-  const workLink = document.querySelector('.work-explore-link');
-  if (workLink && window.matchMedia('(hover: none)').matches && !reducedMotion.matches) {
-    const workLinkObserver = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.65) return;
-      workLinkObserver.disconnect();
-      if (reducedMotion.matches) return;
-      workLink.classList.add('is-pulsing');
-      const clearPulse = () => workLink.classList.remove('is-pulsing');
-      workLink.addEventListener('animationend', clearPulse, { once: true });
-      workLink.addEventListener('animationcancel', clearPulse, { once: true });
-    }, { threshold: 0.65 });
-    workLinkObserver.observe(workLink);
-  }
-}
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) runningAnimations.forEach(animation => animation.cancel());
-});
 const workHeading = document.querySelector('.work-heading-svg');
 if (workHeading?.pauseAnimations && 'IntersectionObserver' in window) {
   let visible = false;
@@ -105,7 +79,6 @@ currentSectionLink?.setAttribute('aria-current', 'page');
 const hireLink = document.querySelector('.header-inner > .nav-hire');
 if (hireLink && new URL(hireLink.href, window.location.origin).pathname === currentPath) hireLink.setAttribute('aria-current', 'page');
 
-// Count from 0 to 10 over ten seconds as the page opens.
 const experienceCount = document.querySelector('[data-count-up]');
 if (experienceCount) {
   const target = Number(experienceCount.dataset.countUp) || 10;
