@@ -168,9 +168,10 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 .bento-home .intro-stack{align-self:stretch!important;grid-template-rows:minmax(0,1fr) auto!important}
 .bento-home .profile-panel{height:100%!important;box-sizing:border-box}
 .bento-home .profile-links{display:flex!important;justify-content:center!important;gap:12px!important;margin-top:auto!important}
-.bento-home .profile-links a{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;display:grid!important;place-items:center!important;border:1px solid #333!important;border-radius:12px!important;color:#F5F5F5!important;background:#171717!important;transition:color .2s,background .2s,border-color .2s,transform .2s!important}
-.bento-home .profile-links a:hover{color:#050505!important;background:#52D6F4!important;border-color:#52D6F4!important;transform:translateY(-2px)}
-.bento-home .profile-links svg{display:block;width:19px;height:19px;fill:currentColor}
+.profile-links > a{flex:none;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important}
+.profile-links > a:not(.button){display:grid!important;place-items:center!important;border:1px solid #333!important;border-radius:12px!important;color:#F5F5F5!important;background:#171717!important}
+.profile-links > a:not(.button):hover{color:#050505!important;background:#52D6F4!important;border-color:#52D6F4!important;transform:translateY(-2px)}
+.profile-links svg{display:block;width:19px;height:19px;fill:currentColor}
 @media(max-width:850px){.bento-home .bento-introduction{align-items:initial!important}.bento-home .intro-stack,.bento-home .profile-panel{height:auto!important}}
 
 /* Give the experience card more presence and use the stack height better. */
@@ -209,13 +210,13 @@ button,[role="button"]{font-weight:700!important;text-align:center!important}
 .button.secondary,.button.secondary:hover{background:#141414!important;border-color:#393939!important;color:#F5F5F5!important}
 .button.secondary:hover,.button.secondary:focus-visible{background:#191919!important;border-color:#52D6F4!important;color:#52D6F4!important;transform:translateY(-3px);box-shadow:0 10px 24px rgba(82,214,244,.09)!important}
 .button:active,.button.primary:active,.button.secondary:active{transform:translateY(0) scale(.98)!important;box-shadow:0 3px 10px rgba(0,0,0,.18)!important}
-.button:focus-visible,.header-inner>.nav-hire:focus-visible,.bento-home .profile-links a:focus-visible{outline:2px solid #52D6F4!important;outline-offset:4px!important}
+.button:focus-visible,.header-inner>.nav-hire:focus-visible,.profile-links > a:not(.button):focus-visible{outline:2px solid #52D6F4!important;outline-offset:4px!important}
 .button .download-icon{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
 .button.primary:hover .download-icon{transform:translateY(2px)}
 .header-inner>.nav-hire:hover,.header-inner>.nav-hire:focus-visible{box-shadow:0 8px 22px rgba(82,214,244,.16)!important}
-.bento-home .profile-links a{transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease!important}
-.bento-home .profile-links a:hover,.bento-home .profile-links a:focus-visible{box-shadow:0 8px 20px rgba(82,214,244,.18)!important}
-@media(prefers-reduced-motion:reduce){.button,.button .download-icon,.header-inner>.nav-hire,.bento-home .profile-links a{transition:none!important}.button:hover,.button:focus-visible,.button:active{transform:none!important}}
+.profile-links > a:not(.button){transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease!important}
+.profile-links > a:not(.button):hover,.profile-links > a:not(.button):focus-visible{box-shadow:0 8px 20px rgba(82,214,244,.18)!important}
+@media(prefers-reduced-motion:reduce){.button,.button .download-icon,.header-inner>.nav-hire,.profile-links > a:not(.button){transition:none!important}.button:hover,.button:focus-visible,.button:active{transform:none!important}}
 
 /* Portfolio-wide interaction and readability polish. */
 .nav a{position:relative;min-height:44px;display:inline-flex;align-items:center;transition:color .18s ease,opacity .18s ease}
