@@ -19,6 +19,19 @@ Project briefs open on their respective pages. Practice tracker edits are saved 
 
 Run `node preview-server.cjs`, then open [the local site](http://127.0.0.1:8080/).
 
+## Checks before publishing
+
+```sh
+npm ci
+npm test
+npm run test:browser
+npm run test:performance
+```
+
+The browser suite starts its own local preview on port 4173. It checks all seven pages at phone (390 px), portrait tablet (768 px), and desktop (1440 px) widths, then exercises navigation, downloads, the tracker, project media, and contact drafts in fresh browser sessions. The mobile performance suite checks cold first loads with 150 ms latency, 1.6 Mbps download, and 4× CPU slowdown. It reports largest contentful paint, cumulative layout shift, and initial response size against the budgets in [the performance test](tests/mobile-performance.spec.mjs). These are controlled lab checks, and the local preview serves uncompressed files.
+
+GitHub Actions runs these checks on pushes and pull requests for this repository. Use Node.js 24 and Google Chrome to run the checks locally.
+
 See [the repository guide](https://github.com/jdpappdev/jade-polo-portfolio/blob/main/REPOSITORY-RELATIONSHIP.md) for the source and publishing setup.
 
 ## Repository layout

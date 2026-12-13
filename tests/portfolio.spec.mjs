@@ -1,0 +1,296 @@
+import { readFile } from 'node:fs/promises';
+import { test as base, expect } from '@playwright/test';
+
+const coordination = '/virtual-assistance-project-coordination/';
+const routes = [
+  '/', '/about/', coordination, '/developer-projects/',
+  '/creative-projects/', '/research-content/', '/contact/',
+];
+
+const test = base.extend({
+  page: async ({ page, baseURL }, use) => {
+    const errors = [];
+    const origin = new URL(baseURL).origin;
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => {
+      if (new URL(response.url()).origin === origin && response.status() >= 400) {
+        errors.push(`${response.status()} ${response.url()}`);
+      }
+    });
+    page.on('requestfailed', request => {
+      const failure = request.failure()?.errorText;
+      if (new URL(request.url()).origin === origin && failure !== 'net::ERR_ABORTED') {
+        errors.push(`${failure} ${request.url()}`);
+      }
+    });
+    // Keep functional tests independent of the optional decorative animation CDN.
+    await page.route('https://cdnjs.cloudflare.com/**', route => route.abort());
+    await use(page);
+    expect(errors, 'first-party request failures and uncaught browser errors').toEqual([]);
+  },
+  activate: async ({ hasTouch }, use) => {
+    await use(locator => hasTouch ? locator.tap() : locator.click());
+  },
+});
+
+async function expectNoPageOverflow(page) {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow, page.url()).toBeLessThanOrEqual(1);
+}
+
+test('all seven pages render and fit during scrolling', async ({ page }) => {
+  for (const route of routes) {
+    await test.step(route, async () => {
+      const response = await page.goto(route);
+      expect(response?.ok()).toBe(true);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expectNoPageOverflow(page);
+      await page.locator('footer').scrollIntoViewIfNeeded();
+      await expectNoPageOverflow(page);
+      await expect(page.getByRole('link', { name: 'Back to top' })).toBeVisible();
+      const contact = page.getByRole('link', { name: 'Contact Jade' });
+      if (await contact.count()) {
+        const isInBounds = await contact.evaluate(element => {
+          const { left, right } = element.getBoundingClientRect();
+          return left >= 0 && right <= innerWidth + 1;
+        });
+        expect(isInBounds, 'footer contact button fits its viewport').toBe(true);
+      }
+      const brokenImages = await page.locator('img').evaluateAll(images =>
+        images.filter(image => image.complete && image.currentSrc && !image.naturalWidth)
+          .map(image => image.currentSrc)
+      );
+      expect(brokenImages).toEqual([]);
+    });
+  }
+});
+
+test('main navigation, work links, CV, and contact button work', async ({ page, activate, viewport }) => {
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  if (viewport.width <= 850) {
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await activate(menu);
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).toBeHidden();
+    await activate(menu);
+  }
+  await activate(nav.getByRole('link', { name: 'About', exact: true }));
+  await expect(page).toHaveURL(/\/about\/$/);
+  await activate(page.getByRole('link', { name: 'Explore more of my work' }));
+  await expect(page).toHaveURL(/\/#paths$/);
+  await activate(page.getByRole('link', { name: 'Explore my work', exact: true }));
+  await expect(page.locator('#paths')).toBeInViewport();
+
+  const downloadReady = page.waitForEvent('download');
+  await activate(page.getByRole('link', { name: 'Download CV', exact: true }));
+  const download = await downloadReady;
+  expect(download.suggestedFilename()).toBe('Jade_Polo_CV.pdf');
+  expect((await readFile(await download.path())).subarray(0, 5).toString()).toBe('%PDF-');
+
+  await activate(page.getByRole('link', { name: 'Contact Jade' }));
+  await expect(page).toHaveURL(/\/contact\/$/);
+});
+
+test('tracker views, status, editing and persistence work', async ({ page, activate, viewport }) => {
+  await page.goto('/');
+  await activate(page.getByRole('link', { name: 'Try the scheduling tracker' }));
+  await expect(page).toHaveURL(coordination + '#practice-sample');
+  const table = page.getByRole('table', { name: 'Practice tasks' });
+  const region = page.getByRole('region', { name: 'Practice task tracker' });
+  const row = table.getByRole('row').filter({ hasText: 'Book project check-in' });
+  const nextAction = text => row.getByText(text, { exact: true }).filter({ visible: true });
+  const overflow = () => region.evaluate(element => element.scrollWidth - element.clientWidth);
+  const fullTable = page.getByRole('button', { name: 'Show full table' });
+  await expect(row.getByText('Awaiting reply', { exact: true })).toBeVisible();
+  await expect(nextAction('Follow up with the project lead to confirm one of the proposed meeting times.')).toBeVisible();
+
+  if (viewport.width <= 700) {
+    await expect(table.getByRole('columnheader')).toHaveCount(2);
+    await expect(table.getByRole('columnheader', { name: 'Task & next action' })).toBeVisible();
+    await expect(table.getByRole('columnheader', { name: 'Status' })).toBeVisible();
+    expect(await overflow()).toBeLessThanOrEqual(1);
+    await activate(fullTable);
+    await expect(table.getByRole('columnheader')).toHaveCount(7);
+    expect(await overflow()).toBeGreaterThan(0);
+    await expectNoPageOverflow(page);
+    await activate(page.getByRole('button', { name: 'Show compact table' }));
+    await expect(table.getByRole('columnheader')).toHaveCount(2);
+    expect(await overflow()).toBeLessThanOrEqual(1);
+  } else {
+    await expect(fullTable).toBeHidden();
+    await expect(table.getByRole('columnheader')).toHaveCount(7);
+  }
+
+  const attention = page.getByRole('button', { name: /Needs attention/ });
+  const all = page.getByRole('button', { name: /All tasks/ });
+  const rows = table.locator('tbody tr');
+  const initialCount = await rows.count();
+  await activate(attention);
+  await expect(attention).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => rows.count()).toBeLessThan(initialCount);
+  await expect(row).toBeVisible();
+
+  const edit = row.getByRole('button', { name: 'Edit Book project check-in' });
+  await activate(edit);
+  const dialog = page.getByRole('dialog', { name: 'Edit task' });
+  await expect(dialog.getByLabel('Owner')).toHaveValue('Coordinator');
+  const updatedAction = 'Confirm the check-in time with the project lead.';
+  await dialog.getByLabel('Next action').fill(updatedAction);
+  await activate(dialog.getByRole('button', { name: 'Save task' }));
+  await expect(dialog).toBeHidden();
+  await expect(edit).toBeFocused();
+  await expect(nextAction(updatedAction)).toBeVisible();
+  await activate(all);
+  await expect(rows).toHaveCount(initialCount);
+  await page.reload();
+  await expect(nextAction(updatedAction)).toBeVisible();
+
+  await activate(page.getByRole('button', { name: 'Add task' }));
+  const add = page.getByRole('dialog', { name: 'Add task' });
+  await add.getByLabel('Task name').fill('Review the handoff');
+  await add.getByLabel('Owner').fill('Test coordinator');
+  await add.getByLabel('Follow-up date').fill('2030-04-04');
+  await add.getByLabel('Deadline').fill('2030-04-05');
+  await add.getByLabel('Next action').fill('Check the notes for open decisions.');
+  await activate(add.getByRole('button', { name: 'Save task' }));
+  await expect(add).toBeHidden();
+  await expect(rows).toHaveCount(initialCount + 1);
+  await activate(page.getByRole('button', { name: 'Edit Review the handoff' }));
+  page.once('dialog', confirmation => confirmation.accept());
+  await activate(dialog.getByRole('button', { name: 'Delete task' }));
+  await expect(dialog).toBeHidden();
+  await expect(rows).toHaveCount(initialCount);
+});
+
+test('developer project brief and both recording players open and close', async ({ page, activate }) => {
+  const recordings = ['Avelin Row walkthrough', 'Mara Velasco walkthrough'];
+  const mediaRequests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.endsWith('.mp4')) mediaRequests.push(request.url());
+  });
+  await page.goto('/developer-projects/');
+  expect(mediaRequests, 'recordings should wait for a visitor to open them').toEqual([]);
+
+  const briefTrigger = page.locator('[data-project-brief="avelin-row"]');
+  await activate(briefTrigger);
+  const brief = page.getByRole('dialog', { name: 'Project brief' });
+  await expect(brief.getByRole('heading', { name: 'Avelin Row' })).toBeVisible();
+  await activate(brief.locator('summary'));
+  await expect(brief.locator('details[open]')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(brief).toBeHidden();
+  await expect(briefTrigger).toBeFocused();
+
+  for (const name of recordings) {
+    const trigger = page.locator(`[data-recording="${name}"]`);
+    await activate(trigger);
+    const dialog = page.getByRole('dialog', { name });
+    await expect(dialog).toBeVisible();
+    const video = dialog.locator('video');
+    await expect.poll(() => video.evaluate(player => player.videoWidth)).toBeGreaterThan(0);
+    await video.evaluate(player => { player.muted = true; });
+    await video.evaluate(player => player.play());
+    await expect.poll(() => video.evaluate(player => player.currentTime)).toBeGreaterThan(0);
+    await activate(dialog.getByRole('button', { name: 'Close recording' }));
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  }
+});
+
+test('creative comparison responds to device input and divider drags', async ({ page, context, hasTouch }) => {
+  await page.goto('/creative-projects/');
+  const comparison = page.locator('.image-study-compare').first();
+  const range = comparison.getByRole('slider');
+  await comparison.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const grip = comparison.locator('.image-study-grip');
+  await grip.scrollIntoViewIfNeeded();
+  await expect(grip).toBeInViewport();
+  const area = await comparison.boundingBox();
+  const handle = await grip.boundingBox();
+  const x = Math.round(handle.x + handle.width / 2);
+  const y = Math.round(handle.y + handle.height / 2);
+  const hit = await grip.evaluate((element, point) =>
+    element.contains(document.elementFromPoint(point.x, point.y)), { x, y });
+  expect(hit, 'drag begins on the visible handle').toBe(true);
+  const startValue = await range.inputValue();
+  if (hasTouch) {
+    const session = await context.newCDPSession(page);
+    const drag = async (from, direction) => {
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: from }] });
+      for (const offset of [10, 20, 30, 40]) {
+        // Let Chrome process each touch step as a separate input frame.
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: from + direction * offset }] });
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    await drag(y, 1);
+    await expect(range).not.toHaveValue(startValue);
+    const dragged = await range.inputValue();
+    await drag(Math.round(area.y + area.height * 0.25), -1);
+    await expect(range).toHaveValue(dragged);
+    await session.detach();
+  } else {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + 40, { steps: 4 });
+    await page.mouse.up();
+  }
+  await expect(range).not.toHaveValue(startValue);
+  if (!hasTouch) {
+    const dragged = await range.inputValue();
+    await range.press('ArrowRight');
+    await expect(range).not.toHaveValue(dragged);
+  }
+});
+
+test('creative comparison prompt opens and returns focus on close', async ({ page, activate }) => {
+  await page.goto('/creative-projects/');
+  const promptTrigger = page.locator('[data-study]').first();
+  await promptTrigger.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await activate(promptTrigger);
+  const prompt = page.getByRole('dialog', { name: 'Red Bus Beneath Big Ben' });
+  await expect(prompt).toBeVisible();
+  await expect(prompt.locator('[data-prompt-text]')).toContainText('London scene');
+  await activate(prompt.getByRole('button', { name: 'Close prompt details' }));
+  await expect(prompt).toBeHidden();
+  await expect(promptTrigger).toBeFocused();
+});
+
+test('contact form prepares a Gmail draft and hands off to the email app', async ({ page, context, activate }) => {
+  await context.exposeBinding('captureDraft', (_, url) => { draftUrl = url; });
+  await page.addInitScript(() => {
+    window.open = url => { window.captureDraft(url); };
+  });
+  let draftUrl;
+  await page.goto('/contact/');
+  const form = page.locator('#contact-form');
+  await form.locator('[name="name"]').fill('Portfolio browser test');
+  await form.locator('[name="email"]').fill('check@example.com');
+  await form.locator('[name="message"]').fill('Draft created in an isolated browser test.');
+  await activate(form.locator('[value="gmail"]'));
+  await expect.poll(() => draftUrl).toBeTruthy();
+  const draft = new URL(draftUrl);
+  expect(draft.origin).toBe('https://mail.google.com');
+  expect(draft.searchParams.get('to')).toBe(await form.getAttribute('data-recipient'));
+  expect(draft.searchParams.get('body')).toContain('Draft created in an isolated browser test.');
+
+  // Capture the proposed external navigation without opening an OS mail app.
+  const session = await context.newCDPSession(page);
+  await session.send('Page.enable');
+  const emailTarget = new Promise(resolve => {
+    session.on('Page.frameRequestedNavigation', ({ url }) => {
+      if (url.startsWith('mailto:')) resolve(new URL(url));
+    });
+  });
+  await activate(form.locator('[value="app"]'));
+  await expect(page.locator('#contact-form-status')).toContainText('Review it and press Send there.');
+  const email = await emailTarget;
+  expect(email.pathname).toBe(draft.searchParams.get('to'));
+  expect(email.searchParams.get('body')).toBe(draft.searchParams.get('body'));
+  await session.detach();
+});

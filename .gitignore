@@ -11,3 +11,7 @@ node_modules/
 /scripts/edge-profile-test/
 /scripts/image-test.html
 /scripts/optimize-images.cjs
+
+# Local browser test output
+/test-results/
+/playwright-report/
