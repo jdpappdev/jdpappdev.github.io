@@ -109,16 +109,14 @@ test('tracker views, status, editing and persistence work', async ({ page, activ
   await expect(nextAction('Follow up with the project lead to confirm one of the proposed meeting times.')).toBeVisible();
 
   if (viewport.width <= 700) {
-    await expect(table.getByRole('columnheader')).toHaveCount(2);
-    await expect(table.getByRole('columnheader', { name: 'Task & next action' })).toBeVisible();
-    await expect(table.getByRole('columnheader', { name: 'Status' })).toBeVisible();
+    await expect(table.getByRole('columnheader')).toHaveText(['Task', 'Status', 'Next action']);
     expect(await overflow()).toBeLessThanOrEqual(1);
     await activate(fullTable);
     await expect(table.getByRole('columnheader')).toHaveCount(7);
     expect(await overflow()).toBeGreaterThan(0);
     await expectNoPageOverflow(page);
     await activate(page.getByRole('button', { name: 'Show compact table' }));
-    await expect(table.getByRole('columnheader')).toHaveCount(2);
+    await expect(table.getByRole('columnheader')).toHaveText(['Task', 'Status', 'Next action']);
     expect(await overflow()).toBeLessThanOrEqual(1);
   } else {
     await expect(fullTable).toBeHidden();

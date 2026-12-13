@@ -141,7 +141,6 @@
       const name = cell(row, task.title, 'th'); name.scope = 'row';
       const priority = priorityFor(task);
       appendNote(name, `${priority} priority`, `tracker-task-note tracker-priority--${priority.toLowerCase()}`);
-      appendNote(name, task.next, 'tracker-compact-only tracker-compact-next');
       cell(row, task.owner);
       const follow = cell(row, formatDate(task.follow));
       if (followDue) {
@@ -163,7 +162,7 @@
       edit.setAttribute('aria-label', `Edit ${task.title}`);
       actions.append(edit);
       const compactEdit = edit.cloneNode(true);
-      compactEdit.className = 'tracker-compact-only tracker-compact-edit';
+      compactEdit.className = 'tracker-compact-edit';
       state.append(compactEdit);
       rows.append(row);
     });
