@@ -42,19 +42,21 @@ window.developerBriefs = {
     type: 'Developer project · Construction estimating web app',
     title: 'Tantiya',
     subtitle: 'An offline-ready construction estimator for projects in the Philippines.',
-    description: 'Tantiya turns site measurements into material quantities and cost estimates in Philippine pesos. It includes eight calculators, an editable price book, and locally saved projects. Users can export a bill of quantities as a PDF or an editable Excel workbook.',
+    description: 'Tantiya turns site measurements into material quantities and cost estimates in Philippine pesos. It keeps a local price book and lets users compare saved estimates and export a bill of quantities or client quote.',
     role: 'I defined the estimating workflow based on my construction experience, guided the AI-assisted development, and refined the branding and interface through hands-on review.',
     process: [
       'Map the workflow from site measurements to material quantities, pricing, and a bill of quantities.',
-      'Build eight calculators for common work, including concrete slabs, block walls, tiling, and painting.',
-      'Add editable peso rates, local project storage, and backup and restore.',
+      'Build calculators for common work, including concrete slabs, block walls, tiling, and painting.',
+      'Save the quantities and rates with each revision so a supplier change can be traced to the affected line.',
       'Check the estimating and export workflow, then deploy the app to Cloudflare Pages.'
     ],
     tools: 'HTML, CSS, JavaScript, Node.js, esbuild, pdfmake, ExcelJS, GitHub Actions, and Cloudflare Pages.',
     status: 'Live web app and standalone offline build available.',
     limitation: 'The web app includes an editable sample project. The bundled prices are illustrative starter rates that users can replace with their own supplier quotes.',
     link: 'https://tantiya.pages.dev/',
-    label: 'Live web app'
+    label: 'Live web app',
+    extra: '/developer-projects/tantiya/',
+    extraLabel: 'Read the case study'
   },
   'assured-capture': {
     type: 'Client project · Field inspection app',

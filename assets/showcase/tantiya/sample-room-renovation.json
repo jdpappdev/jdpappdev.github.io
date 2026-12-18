@@ -1,0 +1,182 @@
+{
+  "format": "tantiya-works",
+  "version": 1,
+  "prices": {},
+  "projects": [
+    {
+      "id": "9f29f0d1-3517-4dfc-aba7-05d0646e250c",
+      "name": "Sample room renovation",
+      "location": "Portfolio demo · fictional project",
+      "date": "2026-12-18",
+      "updated": "2026-12-18",
+      "sections": [
+        {
+          "id": "310d2c43-0f60-45fd-b5aa-1a17cd979c49",
+          "name": "Floor tile and adhesive",
+          "inputs": "Estimate scope Tiles and adhesive · Tile quantity method Estimate by area · Length 5 m · Width 4 m · Tile length 600 mm · Tile width 600 mm · Adhesive coverage 5 m²/bag · Waste allowance 10 %",
+          "method": "Adhesive is based on floor area and rounds up to whole bags. Match the per-piece price to your tile size. Tile quantity uses floor area ÷ tile area, plus waste, rounded up.",
+          "lines": [
+            {
+              "id": "36877265-5d8d-417e-9bcd-d9aa07db3f2a",
+              "name": "Ceramic floor tile",
+              "unit": "pc",
+              "costType": "Materials",
+              "qty": 62,
+              "rate": 150,
+              "trade": "Finishes",
+              "source": "Fictional supplier update • portfolio sample"
+            },
+            {
+              "id": "1934a251-601c-4f93-91e5-2353aa24f4f8",
+              "name": "Tile adhesive, 25 kg",
+              "trade": "Finishes",
+              "unit": "bag",
+              "rate": 310,
+              "source": "Local · Fictional supplier • portfolio sample · 2026-12-18",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "id": "2315deb2-0cf4-41e4-93da-ef211124861e",
+          "name": "Feature wall paint",
+          "inputs": "Estimate scope Topcoat by the litre · Wall width 5 m · Wall height 3 m · Total opening area 3 m² · Topcoat coats 2 · Topcoat coverage per coat 10 m²/L · Waste allowance 10 %",
+          "method": "Paint volume uses net wall area × coats ÷ product coverage. Waste applies to materials. Topcoat rounds up to the next litre.",
+          "lines": [
+            {
+              "id": "9c092c85-f049-406b-9508-a657308971a4",
+              "name": "Water-based finishing paint",
+              "trade": "Finishes",
+              "unit": "L",
+              "rate": 220,
+              "source": "Local · Fictional supplier • portfolio sample · 2026-12-18",
+              "qty": 3
+            }
+          ]
+        }
+      ],
+      "revisions": [
+        {
+          "id": "408be0a8-7435-45e1-bdc0-faa20ce14e48",
+          "name": "Original supplier rates",
+          "note": "Materials-only baseline. Rates are fictional.",
+          "date": "2026-12-18",
+          "estimate": {
+            "name": "Sample room renovation",
+            "location": "Portfolio demo · fictional project",
+            "updated": "2026-12-18",
+            "sections": [
+              {
+                "id": "310d2c43-0f60-45fd-b5aa-1a17cd979c49",
+                "name": "Floor tile and adhesive",
+                "inputs": "Estimate scope Tiles and adhesive · Tile quantity method Estimate by area · Length 5 m · Width 4 m · Tile length 600 mm · Tile width 600 mm · Adhesive coverage 5 m²/bag · Waste allowance 10 %",
+                "method": "Adhesive is based on floor area and rounds up to whole bags. Match the per-piece price to your tile size. Tile quantity uses floor area ÷ tile area, plus waste, rounded up.",
+                "lines": [
+                  {
+                    "id": "36877265-5d8d-417e-9bcd-d9aa07db3f2a",
+                    "name": "Ceramic floor tile",
+                    "trade": "Finishes",
+                    "unit": "pc",
+                    "rate": 135,
+                    "source": "Local · Fictional supplier • portfolio sample · 2026-12-18",
+                    "qty": 62
+                  },
+                  {
+                    "id": "1934a251-601c-4f93-91e5-2353aa24f4f8",
+                    "name": "Tile adhesive, 25 kg",
+                    "trade": "Finishes",
+                    "unit": "bag",
+                    "rate": 310,
+                    "source": "Local · Fictional supplier • portfolio sample · 2026-12-18",
+                    "qty": 4
+                  }
+                ]
+              },
+              {
+                "id": "2315deb2-0cf4-41e4-93da-ef211124861e",
+                "name": "Feature wall paint",
+                "inputs": "Estimate scope Topcoat by the litre · Wall width 5 m · Wall height 3 m · Total opening area 3 m² · Topcoat coats 2 · Topcoat coverage per coat 10 m²/L · Waste allowance 10 %",
+                "method": "Paint volume uses net wall area × coats ÷ product coverage. Waste applies to materials. Topcoat rounds up to the next litre.",
+                "lines": [
+                  {
+                    "id": "9c092c85-f049-406b-9508-a657308971a4",
+                    "name": "Water-based finishing paint",
+                    "trade": "Finishes",
+                    "unit": "L",
+                    "rate": 220,
+                    "source": "Local · Fictional supplier • portfolio sample · 2026-12-18",
+                    "qty": 3
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "18069468-76d6-4b9c-ad5c-d0cac08dca71",
+          "name": "Revised tile supplier rate",
+          "note": "Tile rate changed from PHP 135.00 to PHP 150.00. Quantities and other rates stayed the same.",
+          "date": "2026-12-18",
+          "estimate": {
+            "name": "Sample room renovation",
+            "location": "Portfolio demo · fictional project",
+            "updated": "2026-12-18",
+            "sections": [
+              {
+                "id": "310d2c43-0f60-45fd-b5aa-1a17cd979c49",
+                "name": "Floor tile and adhesive",
+                "inputs": "Estimate scope Tiles and adhesive · Tile quantity method Estimate by area · Length 5 m · Width 4 m · Tile length 600 mm · Tile width 600 mm · Adhesive coverage 5 m²/bag · Waste allowance 10 %",
+                "method": "Adhesive is based on floor area and rounds up to whole bags. Match the per-piece price to your tile size. Tile quantity uses floor area ÷ tile area, plus waste, rounded up.",
+                "lines": [
+                  {
+                    "id": "36877265-5d8d-417e-9bcd-d9aa07db3f2a",
+                    "name": "Ceramic floor tile",
+                    "unit": "pc",
+                    "costType": "Materials",
+                    "qty": 62,
+                    "rate": 150,
+                    "trade": "Finishes",
+                    "source": "Fictional supplier update • portfolio sample"
+                  },
+                  {
+                    "id": "1934a251-601c-4f93-91e5-2353aa24f4f8",
+                    "name": "Tile adhesive, 25 kg",
+                    "trade": "Finishes",
+                    "unit": "bag",
+                    "rate": 310,
+                    "source": "Local · Fictional supplier • portfolio sample · 2026-12-18",
+                    "qty": 4
+                  }
+                ]
+              },
+              {
+                "id": "2315deb2-0cf4-41e4-93da-ef211124861e",
+                "name": "Feature wall paint",
+                "inputs": "Estimate scope Topcoat by the litre · Wall width 5 m · Wall height 3 m · Total opening area 3 m² · Topcoat coats 2 · Topcoat coverage per coat 10 m²/L · Waste allowance 10 %",
+                "method": "Paint volume uses net wall area × coats ÷ product coverage. Waste applies to materials. Topcoat rounds up to the next litre.",
+                "lines": [
+                  {
+                    "id": "9c092c85-f049-406b-9508-a657308971a4",
+                    "name": "Water-based finishing paint",
+                    "trade": "Finishes",
+                    "unit": "L",
+                    "rate": 220,
+                    "source": "Local · Fictional supplier • portfolio sample · 2026-12-18",
+                    "qty": 3
+                  }
+                ]
+              }
+            ]
+          },
+          "clientQuote": {
+            "clientName": "Sample client (fictional)",
+            "quoteNumber": "DEMO-REN-002",
+            "validUntil": "2027-01-17",
+            "scope": "Illustrative materials allowance for a 20 m² tiled floor and two coats of paint on a 12 m² feature wall. Includes 62 floor tiles, four bags of tile adhesive, and three litres of paint.",
+            "exclusions": "Portfolio demonstration only. Sample rates. Excludes labor, demolition, floor preparation, grout, delivery and taxes."
+          }
+        }
+      ]
+    }
+  ]
+}

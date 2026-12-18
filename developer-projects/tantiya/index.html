@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow a sample room renovation from site measurements to a revised client quote in Tantiya, Jade Polo's offline-ready construction estimator.">
+  <title>Tantiya case study — Jade Polo</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=jp">
+  <link rel="stylesheet" href="/assets/site.css?v=local-fonts">
+  <link rel="stylesheet" href="/assets/palette-final.css?v=work-sample">
+  <link rel="stylesheet" href="/assets/tantiya-case-study.css">
+</head>
+<body class="tantiya-study">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">Jade Polo</a>
+      <a class="tantiya-back" href="/developer-projects/">Developer projects</a>
+    </div>
+  </header>
+  <main id="main" class="wrap tantiya-main">
+    <div class="tantiya-overview">
+      <header class="tantiya-intro">
+        <p class="eyebrow">Tantiya · Case study</p>
+        <h1>From site measurements to a revised client quote</h1>
+        <p class="lede">A tile supplier raises its rate. Follow the change from the first renovation estimate to the revised quote.</p>
+        <section class="tantiya-summary" aria-label="Sample renovation totals">
+          <dl>
+            <div><dt>Original</dt><dd>₱10,270.00</dd></div>
+            <div class="tantiya-change"><dt>Rate increase</dt><dd>+₱930.00</dd></div>
+            <div class="tantiya-total"><dt>Revised</dt><dd>₱11,200.00</dd></div>
+          </dl>
+          <p>Materials only · Fictional supplier rates</p>
+        </section>
+        <div class="button-row">
+          <a class="button primary" href="#walkthrough">Watch video</a>
+          <a class="button secondary" href="/assets/showcase/tantiya/sample-client-quote.pdf">Open quote PDF</a>
+        </div>
+      </header>
+      <section class="tantiya-walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+        <div class="tantiya-player-heading">
+          <h2 id="walkthrough-title">Walkthrough</h2>
+          <span>80 seconds</span>
+        </div>
+        <video class="tantiya-video" controls playsinline preload="none" width="1600" height="900"
+          poster="/assets/showcase/tantiya/walkthrough-poster.webp" aria-labelledby="walkthrough-title">
+          <source src="/assets/showcase/tantiya/walkthrough.mp4" type="video/mp4">
+          <track kind="captions" src="/assets/showcase/tantiya/walkthrough.vtt" srclang="en" label="English" default>
+          <a href="/assets/showcase/tantiya/walkthrough.mp4">Open the walkthrough video</a>
+        </video>
+      </section>
+    </div>
+
+    <section class="tantiya-section" aria-labelledby="estimate-title">
+      <h2 id="estimate-title">How the estimate changed</h2>
+      <div class="tantiya-steps">
+        <article>
+          <h3>Measure and price the room</h3>
+          <p>A 5 × 4 m floor and a 12 m² feature wall called for 62 tiles, four bags of adhesive, and three litres of paint.</p>
+        </article>
+        <article>
+          <h3>Check the order quantity</h3>
+          <p>For 600 × 600 mm tiles, divide 20 m² by 0.36 m², add 10% waste, and round up to <strong>62 tiles</strong>.</p>
+        </article>
+        <article>
+          <h3>Explain the revised total</h3>
+          <p>The tile rate rose from ₱135 to ₱150. The difference between saved estimates matches the hand check of <strong>62 × ₱15 = ₱930</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="tantiya-section tantiya-review">
+      <section aria-labelledby="role-title">
+        <h2 id="role-title">My role</h2>
+        <p>I designed the estimating workflow and guided how saved revisions preserve their rates. AI helped implement the calculators, comparison, and exports. The demo was checked by hand, run offline, and restored from the downloadable backup.</p>
+      </section>
+      <section class="tantiya-try" aria-labelledby="try-title">
+        <h2 id="try-title">Try the two estimates</h2>
+        <p>Restore the sample JSON in <strong>Backup &amp; restore</strong>, then open <strong>Sample room renovation → Estimate revisions</strong> to compare V1 and V2.</p>
+        <div class="button-row">
+          <a class="button primary" href="/assets/showcase/tantiya/sample-room-renovation.json" download>Download sample project</a>
+          <a class="button secondary" href="https://tantiya.pages.dev/">Open Tantiya</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-bottom"><span>Jade Polo</span><a href="/developer-projects/">More developer projects</a></div>
+  </footer>
+</body>
+</html>
