@@ -1,0 +1,123 @@
+.creative-intro {
+  padding-block: clamp(24px, 3.35vw, 48px);
+  background: radial-gradient(ellipse at 76% 38%, #16212c 0%, transparent 66%), #0a0c10;
+}
+
+.creative-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  grid-template-areas: "lead art" "copy art";
+  gap: 18px clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.creative-feature__lead {
+  grid-area: lead;
+  align-self: end;
+}
+
+.creative-feature__lead .eyebrow { margin-block-end: .55rem; }
+
+.creative-feature__lead h1 {
+  max-inline-size: 15ch;
+  margin: 0 0 clamp(10px, 1.25vw, 16px);
+}
+
+.creative-feature__lead .lede,
+.creative-feature__copy > p:not(.project-meta) {
+  max-inline-size: 48ch;
+  margin: 0;
+  color: #d0d4dc;
+  line-height: 1.6;
+}
+
+.creative-feature__lead .lede {
+  font-size: clamp(.9rem, 1.15vw, 1.05rem);
+}
+
+.creative-feature__art {
+  grid-area: art;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  outline: 1px solid #ffffff26;
+  box-shadow: 0 22px 50px #0007;
+}
+
+.creative-feature__copy {
+  grid-area: copy;
+  align-self: start;
+  border-block-start: 1px solid #ffffff26;
+  padding-block-start: clamp(12px, 1.4vw, 20px);
+}
+
+.creative-feature__copy .project-meta {
+  margin-bottom: 6px;
+  color: #52d6f4;
+}
+
+.creative-feature__copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 2.55vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+
+.creative-feature__copy .button-row {
+  gap: 10px;
+  margin-block-start: 12px;
+}
+
+.creative-feature__copy .button-row .button {
+  min-height: 44px;
+  padding-inline: clamp(13px, 1.6vw, 22px);
+}
+
+.creative-series-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.creative-series-grid .creative-series-card {
+  border-radius: 0 !important;
+}
+
+.creative-series-card__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #15181c;
+}
+
+.creative-series-card .case-body h3 { min-height: 0; }
+
+.creative-series-card__watch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a4eaff;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .creative-feature {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "lead" "art" "copy";
+    gap: 17px;
+  }
+
+  .creative-feature__copy {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+
+  .creative-series-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 360px) {
+  .creative-intro { padding-block: 20px; }
+  .creative-feature { gap: 14px; }
+}

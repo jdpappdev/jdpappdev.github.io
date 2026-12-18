@@ -24,7 +24,9 @@ const defaultShareImage = ['developer-project-share.jpg', 'Hands at a keyboard i
 function buildPages(section, label, projects, isDeveloper) {
   const listing = fs.readFileSync(path.join(root, section, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
   const header = listing.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
-  const styles = listing.match(/<link rel="stylesheet"[^>]+>/g)?.join('\n  ');
+  const styles = listing.match(/<link rel="stylesheet"[^>]+>/g)
+    ?.filter((link) => !link.includes('data-listing-only'))
+    .join('\n  ');
   assert(header && styles, 'Missing site header or styles on ' + section);
 
   for (const [slug, project] of Object.entries(projects)) {

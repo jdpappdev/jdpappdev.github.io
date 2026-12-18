@@ -1071,33 +1071,21 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
 .bento-home .work-paths.panel > .section-head h2 { color: #f5f5f5; }
 .selected-projects-grid .case-card { border-radius: 0 !important; }
 .workflow-repositories-grid .case-card { border-radius: 0 !important; }
-.creative-card { border-radius: 0 !important; }
-.creative-projects-grid { grid-auto-rows: 1fr; }
-.creative-projects-grid .case-card { position:relative;height:100%;min-height:250px;overflow:hidden;isolation:isolate;background:#111!important; }
-.creative-projects-grid .creative-card__backdrop { position:absolute;inset:0;z-index:-1;overflow:hidden; }
-.creative-projects-grid .creative-card__backdrop img { display:block;width:100%;height:100%;object-fit:cover; }
-.creative-projects-grid .creative-card::before { content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#101010f2 0%,#101010dd 48%,#10101082 100%),linear-gradient(0deg,#10101080 0%,transparent 70%);pointer-events:none; }
-.creative-projects-grid .creative-card .case-body { position:relative;z-index:1;display:flex;flex:1;flex-direction:column;padding:24px;background:transparent!important; }
 .selected-projects-grid .case-card,
-.workflow-repositories-grid .case-card,
-.creative-projects-grid .case-card {
+.workflow-repositories-grid .case-card {
   transition: border-color .25s, translate .3s var(--ease);
 }
 .selected-projects-grid .case-card:hover,
 .selected-projects-grid .case-card:focus-within,
 .workflow-repositories-grid .case-card:hover,
-.workflow-repositories-grid .case-card:focus-within,
-.creative-projects-grid .case-card:hover,
-.creative-projects-grid .case-card:focus-within {
+.workflow-repositories-grid .case-card:focus-within {
   translate: 0 -3px;
 }
 @media(prefers-reduced-motion:reduce) {
   .selected-projects-grid .case-card:hover,
   .selected-projects-grid .case-card:focus-within,
   .workflow-repositories-grid .case-card:hover,
-  .workflow-repositories-grid .case-card:focus-within,
-  .creative-projects-grid .case-card:hover,
-  .creative-projects-grid .case-card:focus-within { translate:none; }
+  .workflow-repositories-grid .case-card:focus-within { translate:none; }
 }
 
 /* Keep the contact prompt and animated link grouped in the center. */
@@ -1290,7 +1278,6 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
-.creative-projects-grid .case-card .button-row .button,
 .image-study-card .image-study-open {
   background: rgba(255, 255, 255, .025) !important;
   border-color: rgba(224, 245, 250, .22) !important;
@@ -1302,8 +1289,6 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
 .selected-projects-grid .case-card .button-row .button:focus-visible,
 .workflow-repositories-grid .case-card .button-row .button:hover,
 .workflow-repositories-grid .case-card .button-row .button:focus-visible,
-.creative-projects-grid .case-card .button-row .button:hover,
-.creative-projects-grid .case-card .button-row .button:focus-visible,
 .image-study-card .image-study-open:hover,
 .image-study-card .image-study-open:focus-visible {
   background: rgba(82, 214, 244, .09) !important;
@@ -1331,7 +1316,6 @@ main:has(+ .site-footer .work-explore) > section:is(.section, .section-tight):la
 }
 .hero.page-hero.coordination-title { --hero-photo: url('/assets/Cyan-lit%20hands%20planning%20a%20project-2.webp'); }
 .hero.page-hero.developer-title { --hero-photo: url('/assets/Cyan-lit%20hands%20coding-1.webp'); }
-.hero.page-hero.creative-title { --hero-photo: url('/assets/Hands%20Creating%20Digital%20Art-4.webp'); }
 .hero.page-hero.research-title { --hero-photo: url('/assets/Cyan-lit%20hands%20writing%20beside%20a%20laptop-3.webp'); }
 .hero.page-hero.about-title {
   background:

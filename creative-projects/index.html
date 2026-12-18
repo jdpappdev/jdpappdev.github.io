@@ -9,7 +9,8 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=jp">
   <link rel="stylesheet" href="/assets/bentos.css">
   <link rel="stylesheet" href="/assets/palette-final.css?v=prompt-scroll">
-  <link rel="stylesheet" href="/assets/project-brief.css?v=share-links">
+  <link rel="stylesheet" href="/assets/project-brief.css?v=compact-project-briefs">
+  <link rel="stylesheet" href="/assets/creative.css?v=compact-hero" data-listing-only>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,34 +29,67 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero page-hero creative-title">
-      <div class="wrap content-grid">
-        <div>
+    <section class="page-hero creative-intro" aria-labelledby="creative-heading">
+      <div class="wrap creative-feature">
+        <div class="creative-feature__lead">
           <p class="eyebrow">Creative work</p>
-          <h1>Short films, series,<br> and image studies</h1>
-          <p class="lede">Watch animated shorts and character-led series, or compare an original photo with its AI-assisted reinterpretation. The project briefs explain what I wrote, directed, or edited and where I used generative tools.</p>
+          <h1 id="creative-heading">Stories shaped for the screen</h1>
+          <p class="lede">I develop stories and characters, direct the visuals, and edit the finished pieces. The project briefs show where I used AI.</p>
         </div>
-        <aside class="side-note"><strong>From story to screen</strong>I develop the story and characters, guide the visuals, and bring each short together in the final edit.</aside>
+        <img class="creative-feature__art" src="/assets/showcase/creative/the-lighthouse-640.webp"
+          srcset="/assets/showcase/creative/the-lighthouse-640.webp 640w, /assets/showcase/creative/the-lighthouse-1120.webp 1120w"
+          sizes="(max-width: 760px) calc(100vw - 38px), (max-width: 1344px) 54vw, 718px"
+          width="1120" height="630" alt="The Lighthouse poster with a boy, an older man, and a lighthouse shining over the sea" fetchpriority="high">
+        <div class="creative-feature__copy" aria-labelledby="lighthouse-title">
+          <p class="project-meta">Featured animated short</p>
+          <h2 id="lighthouse-title">The Lighthouse</h2>
+          <p>A story about finding guidance through grief and passing that comfort on.</p>
+          <div class="button-row">
+            <a class="button primary" href="https://www.youtube.com/watch?v=Sfsyqtg5oBE" target="_blank" rel="noreferrer">Watch the film</a>
+            <a class="button secondary" href="/creative-projects/briefs/the-lighthouse/" data-creative-brief="the-lighthouse">Project details</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section id="work" class="section rule-top" aria-label="Short films and series">
+    <section id="work" class="section rule-top" aria-labelledby="creative-series-heading">
       <div class="wrap">
-        <div class="case-grid portfolio-grid creative-projects-grid">
-          <article class="case-card creative-card">
-            <div class="creative-card__backdrop" aria-hidden="true"><img src="https://i.ytimg.com/vi/Sfsyqtg5oBE/hqdefault.jpg" alt="" loading="lazy"></div>
-            <div class="case-body"><p class="project-meta">Animated short · Visual storytelling</p><h3>The Lighthouse</h3><p>An animated short about finding guidance through grief and becoming a source of comfort for someone else.</p><div class="button-row"><a class="button secondary" href="/creative-projects/briefs/the-lighthouse/" data-creative-brief="the-lighthouse">Project details</a><a target="_blank" rel="noreferrer" href="https://www.youtube.com/watch?v=Sfsyqtg5oBE">Watch film</a></div></div>
+        <div class="section-head"><h2 id="creative-series-heading">Short-form series</h2></div>
+        <div class="case-grid creative-series-grid">
+          <article class="case-card creative-series-card">
+            <img class="creative-series-card__art" src="/assets/showcase/creative/baby-zoo-buddies-560.webp" width="560" height="315" alt="" loading="lazy" decoding="async">
+            <div class="case-body">
+              <p class="project-meta">Tagalog comedy</p>
+              <h3>Baby Zoo Buddies</h3>
+              <p>Toddlers in animal costumes trade playful Tagalog lines at a make-believe play park.</p>
+              <div class="button-row">
+                <a class="button secondary" href="/creative-projects/briefs/baby-zoo-buddies/" data-creative-brief="baby-zoo-buddies">Project details</a>
+                <a class="creative-series-card__watch" href="https://www.youtube.com/shorts/rB1tYlfD7zo" target="_blank" rel="noreferrer">Watch short</a>
+              </div>
+            </div>
           </article>
-          <article class="case-card creative-card">
-            <div class="creative-card__backdrop" aria-hidden="true"><img src="https://i.ytimg.com/vi/rB1tYlfD7zo/hqdefault.jpg" alt="" loading="lazy"></div>
-            <div class="case-body"><p class="project-meta">Short-form series · Format adaptation</p><h3>Baby Zoo Buddies</h3><p>Toddlers in animal costumes trade playful Tagalog lines in a short comedy series.</p><div class="button-row"><a class="button secondary" href="/creative-projects/briefs/baby-zoo-buddies/" data-creative-brief="baby-zoo-buddies">Project details</a><a target="_blank" rel="noreferrer" href="https://www.youtube.com/shorts/rB1tYlfD7zo">Watch short</a></div></div>
+          <article class="case-card creative-series-card">
+            <img class="creative-series-card__art" src="/assets/showcase/creative/twiglo-animations-560.webp" width="560" height="315" alt="" loading="lazy" decoding="async">
+            <div class="case-body">
+              <p class="project-meta">Character animation</p>
+              <h3>Twiglo Animations</h3>
+              <p>Small gestures and physical comedy bring out each character’s personality in these animated shorts.</p>
+              <div class="button-row">
+                <a class="button secondary" href="/creative-projects/briefs/twiglo-animations/" data-creative-brief="twiglo-animations">Project details</a>
+                <a class="creative-series-card__watch" href="https://www.youtube.com/shorts/x0XJG2scdpc" target="_blank" rel="noreferrer">Watch short</a>
+              </div>
+            </div>
           </article>
-          <article class="case-card creative-card">
-            <div class="creative-card__backdrop" aria-hidden="true"><img src="https://i.ytimg.com/vi/x0XJG2scdpc/hqdefault.jpg" alt="" loading="lazy"></div>
-            <div class="case-body"><p class="project-meta">Character storytelling · Short-form animation</p><h3>Twiglo Animations</h3><p>Short animated stories that bring out each character’s personality through small gestures and physical comedy.</p><div class="button-row"><a class="button secondary" href="/creative-projects/briefs/twiglo-animations/" data-creative-brief="twiglo-animations">Project details</a><a target="_blank" rel="noreferrer" href="https://www.youtube.com/shorts/x0XJG2scdpc">Watch short</a></div></div>
-          </article>
-          <article class="case-card creative-card">
-            <div class="creative-card__backdrop" aria-hidden="true"><img src="https://i.ytimg.com/vi/gbe9ZD2xFYE/hqdefault.jpg" alt="" loading="lazy"></div>
-            <div class="case-body"><p class="project-meta">Character-led series · Serialized storytelling</p><h3>Lina &amp; Noah</h3><p>Small favors, playful misunderstandings, and everyday routines tell the story of Lina and Noah’s relationship.</p><div class="button-row"><a class="button secondary" href="/creative-projects/briefs/lina-and-noah/" data-creative-brief="lina-and-noah">Project details</a><a target="_blank" rel="noreferrer" href="https://www.youtube.com/shorts/gbe9ZD2xFYE">Watch short</a></div></div>
+          <article class="case-card creative-series-card">
+            <img class="creative-series-card__art" src="/assets/showcase/creative/lina-and-noah-560.webp" width="560" height="315" alt="" loading="lazy" decoding="async">
+            <div class="case-body">
+              <p class="project-meta">Character-led series</p>
+              <h3>Lina &amp; Noah</h3>
+              <p>Small favors, playful misunderstandings, and everyday routines tell the story of Lina and Noah’s relationship.</p>
+              <div class="button-row">
+                <a class="button secondary" href="/creative-projects/briefs/lina-and-noah/" data-creative-brief="lina-and-noah">Project details</a>
+                <a class="creative-series-card__watch" href="https://www.youtube.com/shorts/gbe9ZD2xFYE" target="_blank" rel="noreferrer">Watch short</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -163,7 +197,7 @@
 
   <script src="/scripts/lottie-animations.js" defer></script>
   <script src="/scripts/site.js?v=static-entrances" defer></script>
-  <script src="/scripts/creative-brief-data.js?v=plain-language" defer></script><script src="/scripts/project-brief-safety.js" defer></script><script src="/scripts/project-brief-content.js?v=share-links" defer></script><script src="/scripts/project-brief.js?v=share-links" defer></script>
+  <script src="/scripts/creative-brief-data.js?v=compact-creative-briefs" defer></script><script src="/scripts/project-brief-safety.js" defer></script><script src="/scripts/project-brief-content.js?v=brief-artwork" defer></script><script src="/scripts/project-brief.js?v=share-links" defer></script>
   <script src="/scripts/image-studies.js?v=prompt-scroll" defer></script>
 </body>
 </html>

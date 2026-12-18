@@ -243,6 +243,7 @@ test('direct project links survive browser history and provide social preview me
   await page.goto('/creative-projects/briefs/the-lighthouse/');
   await expect(page.getByRole('heading', { name: 'The Lighthouse', level: 1 })).toBeVisible();
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'The Lighthouse');
+  await expect(page.locator('main .detail-visual')).toHaveCount(0);
   await expectNoPageOverflow(page);
 });
 
@@ -356,6 +357,30 @@ test('creative comparison responds to device input and divider drags', async ({ 
     await range.press('ArrowRight');
     await expect(range).not.toHaveValue(dragged);
   }
+});
+
+test('Creative features The Lighthouse before the series and opens its brief', async ({ page, activate }) => {
+  await page.goto('/creative-projects/');
+  const featured = page.locator('.creative-feature');
+  await expect(featured.getByRole('heading', { name: 'The Lighthouse' })).toBeVisible();
+  const watch = featured.getByRole('link', { name: 'Watch the film' });
+  await expect(watch).toHaveAttribute('href', 'https://www.youtube.com/watch?v=Sfsyqtg5oBE');
+  await expect(watch).toHaveText('Watch the film');
+  await expect(watch).toBeInViewport({ ratio: 1 });
+  const series = page.getByRole('region', { name: 'Short-form series' });
+  await expect(series.getByRole('article')).toHaveCount(3);
+  await expect(series.getByRole('link', { name: 'Watch short' })).toHaveText(['Watch short', 'Watch short', 'Watch short']);
+  await expect(series.getByRole('heading', { name: 'The Lighthouse' })).toHaveCount(0);
+
+  const details = featured.getByRole('link', { name: 'Project details' });
+  await activate(details);
+  await expect(page).toHaveURL('/creative-projects/briefs/the-lighthouse/');
+  const brief = page.getByRole('dialog', { name: 'Project brief' });
+  await expect(brief.getByRole('heading', { name: 'The Lighthouse' })).toBeVisible();
+  await expect(brief.locator('.detail-visual')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL('/creative-projects/');
+  await expect(details).toBeFocused();
 });
 
 test('creative comparison prompt opens and returns focus on close', async ({ page, activate }) => {

@@ -14,6 +14,7 @@ A static portfolio presenting Jade Polo's work in project coordination, web deve
 | [Contact](contact/index.html) | Contact links, a downloadable CV, and a form that opens an email draft. |
 
 Project briefs open on their respective pages. Practice tracker edits are saved in the visitor's browser. The contact form opens a draft in Gmail or the visitor's email app for review and sending.
+The Creative page gives one finished film the main viewing action, then groups the short-form series and interactive studies. It uses the projects’ own artwork and keeps playback optional. The page sequence draws on [Jackie Droujko’s film portfolio](https://www.jackiedroujko.com/portfolio) and [Ordinary Folk’s experiments](https://www.ordinaryfolk.co/play).
 
 ## Local preview
 
