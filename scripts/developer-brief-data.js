@@ -63,8 +63,8 @@ window.developerBriefs = {
   'assured-capture': {
     type: 'Client project · Field inspection app',
     title: 'Assured Capture',
-    subtitle: 'A field-inspection workflow for capturing findings and preparing documentation.',
-    description: 'A mobile-first field inspection app for recording scope, findings, and photo evidence, then preparing reports for export.',
+    subtitle: 'Record findings and photos during an inspection, then prepare a report.',
+    description: 'Set the inspection scope, log findings and photos on your phone, and export a report when you’re done.',
     role: 'I directed the inspection flow, from setting the scope and recording photo evidence to reviewing an export. I used AI tools to implement and debug the demo, including its offline capture and export workflow.',
     process: ['Set the inspection scope.', 'Record findings and attach photo evidence.', 'Keep records available offline.', 'Preview and export a report.'],
     tools: 'IndexedDB for local records, photo markup, and PDF or DOCX export. AI tools helped with implementation and debugging.',
@@ -78,7 +78,7 @@ window.developerBriefs = {
   'field-and-follow': {
     type: 'Developer project · Web and Android app',
     title: 'Field and Follow',
-    subtitle: 'A local-first planner for contacts, field visits, and follow-ups.',
+    subtitle: 'Plan visits, track follow-ups, and keep your visit history on your device.',
     description: 'Keep a visit history for each contact, schedule follow-ups in a calendar, and organize saved locations by territory. Records are stored on the device, with JSON export and restore for backups.',
     role: 'I directed the contact, visit, and follow-up workflows, reviewed the mobile interface, and used AI tools to build and refine the app.',
     process: ['Link contact profiles to visits and follow-ups.', 'Add a calendar and territory maps.', 'Support local backups and restore.', 'Package the app for web and Android.'],
