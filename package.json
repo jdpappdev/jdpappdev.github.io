@@ -2,7 +2,8 @@
   "name": "jade-polo-portfolio",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
+    "build:project-pages": "node scripts/build-project-pages.cjs",
+    "test": "node scripts/build-project-pages.cjs --check && node --test tests/*.test.mjs",
     "test:browser": "playwright test tests/portfolio.spec.mjs",
     "test:performance": "playwright test tests/mobile-performance.spec.mjs"
   },

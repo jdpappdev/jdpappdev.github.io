@@ -6,6 +6,8 @@ const budgets = {
   '/about/': 325 * kib,
   '/virtual-assistance-project-coordination/': 325 * kib,
   '/developer-projects/': 325 * kib,
+  '/developer-projects/tantiya/': 325 * kib,
+  '/developer-projects/briefs/avelin-row/': 325 * kib,
   '/creative-projects/': 575 * kib,
   '/research-content/': 325 * kib,
   '/contact/': 325 * kib,

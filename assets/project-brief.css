@@ -70,3 +70,12 @@
   .project-brief__body .detail-visual img { max-height:190px }
 }
 @media(prefers-reduced-motion:reduce) { .project-brief::backdrop { backdrop-filter:none } }
+
+.project-page { max-width: 960px; padding-block: clamp(28px, 5vw, 64px); }
+.project-page__back { display: inline-block; margin-bottom: clamp(24px, 4vw, 40px); }
+.project-page .project-brief__body { padding: 0; overflow: visible; }
+.project-page .project-brief__body .wrap { width: 100%; max-width: none; padding-inline: 0; }
+.project-page .project-brief__body .detail-grid h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+.project-page .project-brief__body .detail-grid p:not(.eyebrow) { font-size: 1rem; }
+.project-page .project-brief__body .project-brief__details p,
+.project-page .project-brief__body .project-brief__details li { font-size: .9rem; }

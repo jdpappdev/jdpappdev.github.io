@@ -1,7 +1,6 @@
 (() => {
-  const { escapeHTML, safeURL } = window.ProjectBriefSafety;
   const projectTriggers = document.querySelectorAll(
-    '.selected-projects-grid [data-project-brief], .creative-card .button-row [data-creative-brief]'
+    'a[data-project-brief], a[data-creative-brief]'
   );
   if (!projectTriggers.length) return;
 
@@ -22,58 +21,31 @@
   const closeButton = dialog.querySelector('.project-brief__close');
   let lastTrigger = null;
 
-  function renderBrief(project, isDeveloper) {
-    const hero = document.createElement('section');
-    hero.className = 'detail-hero';
-    const imageUrl = safeURL(project.image);
-    const image = isDeveloper
-      ? ''
-      : imageUrl
-        ? `<figure class="detail-visual"><img src="${imageUrl}" alt="${escapeHTML(project.alt)}" loading="lazy"><figcaption>${escapeHTML(project.caption)}</figcaption></figure>`
-        : '<div class="image-placeholder"><span>Project overview</span></div>';
-    const secondaryUrl = project.repo || project.extra;
-    const safeSecondaryUrl = safeURL(secondaryUrl);
-    const secondaryLink = safeSecondaryUrl
-      ? `<a class="button secondary" target="_blank" rel="noreferrer" href="${safeSecondaryUrl}">${project.repo ? 'View source code' : escapeHTML(project.extraLabel)}</a>`
-      : '';
-    const primaryUrl = safeURL(project.link);
-    const primaryLink = primaryUrl
-      ? `<a class="button primary" target="_blank" rel="noreferrer" href="${primaryUrl}">${escapeHTML(project.label)}</a>`
-      : '';
-    const recordingUrl = isDeveloper ? safeURL(project.recording) : '';
-    const recording = recordingUrl
-      ? `<video class="project-brief__recording" src="${recordingUrl}" controls playsinline preload="metadata" aria-label="${escapeHTML(project.title)} walkthrough"></video>`
-      : '';
-    const qrImageUrl = safeURL(project.qrImage);
-    const qrCode = qrImageUrl
-      ? `<figure class="project-brief__qr"><img src="${qrImageUrl}" width="148" height="148" alt="QR code for ${escapeHTML(project.title)}"><figcaption>Scan to open on your phone</figcaption></figure>`
-      : '';
-    hero.innerHTML = `<div class="wrap detail-grid${qrCode ? ' detail-grid--with-qr' : ''}"><div><p class="eyebrow">${escapeHTML(project.type)}</p><h1>${escapeHTML(project.title)}</h1><p class="lede"><strong>${escapeHTML(project.subtitle)}</strong></p><p>${escapeHTML(project.description)}</p>${recording}<div class="button-row">${primaryLink}${secondaryLink}</div></div>${image}${qrCode}</div>`;
-    body.replaceChildren(hero);
-
-    const steps = (Array.isArray(project.process) ? project.process : []).map((step) => `<li>${escapeHTML(step)}</li>`).join('');
-    const detailsSection = document.createElement('section');
-    detailsSection.className = 'section rule-top';
-    detailsSection.innerHTML = `<div class="wrap"><div class="content-grid"><div><h3>My role</h3><p>${escapeHTML(project.role)}</p><h3 style="margin-top:30px">Process</h3><ul class="list-clean">${steps}</ul></div><aside><div class="callout"><p class="eyebrow">Tools used</p><p>${escapeHTML(project.tools)}</p></div><div class="callout warning" style="margin-top:16px"><p class="eyebrow">Current status</p><p><strong>${escapeHTML(project.status)}</strong></p>${project.limitation ? `<p>${escapeHTML(project.limitation)}</p>` : ''}</div></aside></div></div></section>`;
-    const disclosure = document.createElement('details');
-    disclosure.className = 'project-brief__details';
-    disclosure.innerHTML = '<summary>Project details</summary>';
-    disclosure.append(detailsSection);
-    body.append(disclosure);
+  function openBrief(trigger) {
+    const isDeveloper = Boolean(trigger.dataset.projectBrief);
+    const project = isDeveloper ? window.developerBriefs?.[trigger.dataset.projectBrief] : window.creativeBriefs?.[trigger.dataset.creativeBrief];
+    if (!project) return false;
+    lastTrigger = trigger;
+    dialog.classList.toggle('project-brief--developer', isDeveloper);
+    body.innerHTML = window.renderProjectBrief(project, { isDeveloper });
+    if (!dialog.open) dialog.showModal();
+    body.scrollTop = 0;
+    return true;
   }
 
   projectTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const project = trigger.dataset.projectBrief
-        ? window.developerBriefs?.[trigger.dataset.projectBrief]
-        : window.creativeBriefs?.[trigger.dataset.creativeBrief];
-      if (!project) return;
-      lastTrigger = trigger;
-      const isDeveloper = Boolean(trigger.dataset.projectBrief);
-      dialog.classList.toggle('project-brief--developer', isDeveloper);
-      renderBrief(project, isDeveloper);
-      dialog.showModal();
+    trigger.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!openBrief(trigger)) return;
+      event.preventDefault();
+      history.pushState(null, '', trigger.href);
     });
+  });
+
+  window.addEventListener('popstate', () => {
+    const trigger = [...projectTriggers].find((link) => link.pathname === window.location.pathname);
+    if (trigger) openBrief(trigger);
+    else if (dialog.open) dialog.close();
   });
 
   closeButton.addEventListener('click', () => dialog.close());
@@ -85,6 +57,7 @@
       player.removeAttribute('src');
       player.load();
     }
+    if (lastTrigger?.pathname === window.location.pathname) history.back();
     lastTrigger?.focus({ preventScroll: true });
   });
 })();

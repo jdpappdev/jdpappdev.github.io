@@ -140,6 +140,7 @@ OUTPUT: One finished image filling the canvas. No original-photo panel, comparis
       promptText.textContent = study.text;
       copyButton.textContent = 'Copy prompt';
       dialog.showModal();
+      dialog.querySelector('.prompt-study-body').scrollTop = 0;
     });
   });
 

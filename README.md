@@ -19,6 +19,8 @@ Project briefs open on their respective pages. Practice tracker edits are saved 
 
 Run `node preview-server.cjs`, then open [the local site](http://127.0.0.1:8080/).
 
+Run `npm run build:project-pages` after editing project brief data or its shared template. The generated pages provide direct links and social previews, and `npm test` checks they match the source.
+
 ## Checks before publishing
 
 ```sh

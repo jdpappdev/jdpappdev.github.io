@@ -175,7 +175,7 @@ test('developer project briefs play recordings above their preview links', async
   });
   await page.goto('/developer-projects/');
   await expect(page.getByRole('link', { name: 'Watch recording' })).toHaveCount(0);
-  expect(mediaRequests, 'recordings should wait until their brief is opened').toEqual([]);
+  expect(mediaRequests, 'recordings should wait until the viewer starts playback').toEqual([]);
 
   const brief = page.getByRole('dialog', { name: 'Project brief' });
   for (const { id, name } of recordings) {
@@ -184,6 +184,8 @@ test('developer project briefs play recordings above their preview links', async
     await expect(brief.getByRole('heading', { name })).toBeVisible();
     const video = brief.locator('video');
     await expect(video).toBeVisible();
+    await expect(video).toHaveAttribute('preload', 'none');
+    await expect(video).toHaveAttribute('poster', '/assets/showcase/' + id + '-poster.webp');
     await expect(video).toHaveAttribute('aria-label', `${name} walkthrough`);
     await expect(video).toHaveAttribute('src', new RegExp(`/${id}\\.mp4\\?`));
     const preview = brief.getByRole('link', { name: 'Live preview' });
@@ -191,9 +193,12 @@ test('developer project briefs play recordings above their preview links', async
     const playerBox = await video.boundingBox();
     const previewBox = await preview.boundingBox();
     expect(playerBox.y + playerBox.height).toBeLessThan(previewBox.y);
-    await expect.poll(() => video.evaluate(player => player.videoWidth)).toBeGreaterThan(0);
+    const didRequestRecording = () => mediaRequests.some(url => new URL(url).pathname.endsWith('/' + id + '.mp4'));
+    expect(didRequestRecording(), 'opening a brief should only load its poster').toBe(false);
     await video.evaluate(player => { player.muted = true; });
     await video.evaluate(player => player.play());
+    await expect.poll(() => video.evaluate(player => player.videoWidth)).toBeGreaterThan(0);
+    expect(didRequestRecording(), 'playing the recording should request the video').toBe(true);
     await expect.poll(() => video.evaluate(player => player.currentTime)).toBeGreaterThan(0);
     await activate(brief.locator('summary'));
     await expect(brief.locator('details[open]')).toHaveCount(1);
@@ -204,6 +209,106 @@ test('developer project briefs play recordings above their preview links', async
     expect(await closedVideo.evaluate(player => player.paused)).toBe(true);
     await expect(trigger).toBeFocused();
   }
+});
+
+test('direct project links survive browser history and provide social preview metadata', async ({ page, activate }) => {
+  await page.goto('/developer-projects/');
+  const trigger = page.locator('[data-project-brief="avelin-row"]');
+  const route = await trigger.getAttribute('href');
+  await activate(trigger);
+  await expect(page).toHaveURL(route);
+  const dialog = page.getByRole('dialog', { name: 'Project brief' });
+  await expect(dialog.getByRole('heading', { name: 'Avelin Row' })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL('/developer-projects/');
+  await expect(dialog).toBeHidden();
+  await page.goForward();
+  await expect(page).toHaveURL(route);
+  await expect(dialog.getByRole('heading', { name: 'Avelin Row' })).toBeVisible();
+  await page.reload();
+  const title = page.getByRole('heading', { name: 'Avelin Row', level: 1 });
+  await expect(title).toBeVisible();
+  await expect(dialog).toHaveCount(0);
+  await expectNoPageOverflow(page);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Avelin Row');
+  const preview = page.locator('meta[property="og:image"]');
+  const image = new URL(await preview.getAttribute('content'));
+  expect(image.origin).toBe('https://jdpappdev.github.io');
+  const asset = await page.request.get(image.pathname);
+  expect(asset.ok()).toBe(true);
+  expect(asset.headers()['content-type']).toContain('image/jpeg');
+  await activate(page.getByRole('link', { name: 'All developer projects' }));
+  await expect(page).toHaveURL('/developer-projects/');
+
+  await page.goto('/creative-projects/briefs/the-lighthouse/');
+  await expect(page.getByRole('heading', { name: 'The Lighthouse', level: 1 })).toBeVisible();
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'The Lighthouse');
+  await expectNoPageOverflow(page);
+});
+
+test('Tantiya case study plays its walkthrough and provides the sample files', async ({ page, activate }) => {
+  await page.goto('/developer-projects/tantiya/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expectNoPageOverflow(page);
+  await activate(page.getByRole('link', { name: 'Watch video' }));
+  await expect(page).toHaveURL(/#walkthrough$/);
+  const video = page.locator('#walkthrough video');
+  await expect(video).toBeInViewport();
+  const captions = video.locator('track[kind="captions"]');
+  await expect(captions).toHaveAttribute('srclang', 'en');
+  const captionFile = await page.request.get(await captions.getAttribute('src'));
+  expect(captionFile.ok()).toBe(true);
+  expect(await captionFile.text()).toMatch(/^WEBVTT/);
+
+  await video.evaluate(player => {
+    player.muted = true;
+    return player.play();
+  });
+  await expect.poll(() => video.evaluate(player => player.currentTime)).toBeGreaterThan(0);
+  await video.evaluate(player => player.pause());
+
+  const quoteLink = page.getByRole('link', { name: 'Open quote PDF' });
+  const quote = await page.request.get(await quoteLink.getAttribute('href'));
+  expect(quote.ok()).toBe(true);
+  expect((await quote.body()).subarray(0, 5).toString()).toBe('%PDF-');
+
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    activate(page.getByRole('link', { name: 'Download sample project' })),
+  ]);
+  expect(download.suggestedFilename()).toBe('sample-room-renovation.json');
+  const sample = JSON.parse(await readFile(await download.path(), 'utf8'));
+  expect(sample.format).toBe('tantiya-works');
+  expect(sample.projects[0].revisions).toHaveLength(2);
+  await expectNoPageOverflow(page);
+});
+
+test('research brief opens with device input and its comparison and sources fit', async ({ page, activate, hasTouch }) => {
+  await page.goto('/research-content/');
+  const brief = page.locator('.research-brief');
+  const toggle = brief.locator('summary');
+  await expect(toggle).toHaveText('Read the research brief');
+  const comparison = brief.getByRole('table', { name: 'What the documentation shows' });
+  await expect(comparison).toBeHidden();
+
+  if (hasTouch) await activate(toggle);
+  else await toggle.press('Enter');
+
+  await expect(comparison).toBeInViewport();
+  await expect(comparison.locator('tbody tr')).toHaveCount(3);
+  const table = await comparison.boundingBox();
+  expect(table.x).toBeGreaterThanOrEqual(0);
+  expect(table.x + table.width).toBeLessThanOrEqual((await page.evaluate(() => innerWidth)) + 1);
+  await expectNoPageOverflow(page);
+
+  await expect(brief.locator('.research-brief__sources a[href^="https://"]')).toHaveCount(8);
+  await activate(comparison.getByRole('link', { name: 'Trello sources' }));
+  await expect(page).toHaveURL(/#research-trello-sources$/);
+  await expect(brief.locator('#research-trello-sources')).toBeInViewport();
+
+  if (hasTouch) await activate(toggle);
+  else await toggle.press('Space');
+  await expect(comparison).toBeHidden();
 });
 
 test('creative comparison responds to device input and divider drags', async ({ page, context, hasTouch }) => {
@@ -261,17 +366,33 @@ test('creative comparison prompt opens and returns focus on close', async ({ pag
   const prompt = page.getByRole('dialog', { name: 'Red Bus Beneath Big Ben' });
   await expect(prompt).toBeVisible();
   await expect(prompt.locator('[data-prompt-text]')).toContainText('London scene');
+  const body = prompt.getByRole('region', { name: 'Prompt details' });
+  await expect(body).toHaveAttribute('tabindex', '0');
+  const scrolls = await body.evaluate(element => element.scrollHeight > element.clientHeight);
+  if (scrolls) {
+    await body.press('End');
+    await expect.poll(() => body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  }
   await activate(prompt.getByRole('button', { name: 'Close prompt details' }));
   await expect(prompt).toBeHidden();
   await expect(promptTrigger).toBeFocused();
 });
 
 test('contact form prepares a Gmail draft and hands off to the email app', async ({ page, context, activate }) => {
-  await context.exposeBinding('captureDraft', (_, url) => { draftUrl = url; });
-  await page.addInitScript(() => {
-    window.open = url => { window.captureDraft(url); };
-  });
   let draftUrl;
+  let copiedText;
+  await context.exposeBinding('captureDraft', (_, url) => { draftUrl = url; });
+  await context.exposeBinding('captureCopy', (_, text) => { copiedText = text; });
+  await page.addInitScript(() => {
+    window.open = () => window.blockGmailDraft ? null : { location: { replace: window.captureDraft } };
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: (text) => window.denyDraftCopy
+          ? Promise.reject(new DOMException('Clipboard is unavailable', 'NotAllowedError'))
+          : window.captureCopy(text),
+      },
+    });
+  });
   await page.goto('/contact/');
   const form = page.locator('#contact-form');
   await form.locator('[name="name"]').fill('Portfolio browser test');
@@ -298,4 +419,23 @@ test('contact form prepares a Gmail draft and hands off to the email app', async
   expect(email.pathname).toBe(draft.searchParams.get('to'));
   expect(email.searchParams.get('body')).toBe(draft.searchParams.get('body'));
   await session.detach();
+
+  await page.evaluate(() => { window.blockGmailDraft = true; });
+  await activate(form.getByRole('button', { name: 'Open in Gmail' }));
+  const status = form.getByRole('status');
+  await expect(status).toContainText('Gmail could not open in a new tab');
+  const copy = form.getByRole('button', { name: 'Copy email draft' });
+  await activate(copy);
+  await expect(status).toContainText('Draft copied.');
+  expect(copiedText).toContain('To: ' + draft.searchParams.get('to'));
+  expect(copiedText).toContain(draft.searchParams.get('body'));
+
+  await page.evaluate(() => { window.denyDraftCopy = true; });
+  await activate(copy);
+  const draftField = form.getByRole('textbox', { name: 'Email draft' });
+  await expect(draftField).toBeFocused();
+  await expect(draftField).toHaveValue(copiedText);
+  await form.locator('[name="message"]').fill('Revised message.');
+  await expect(draftField).toBeHidden();
+  await expectNoPageOverflow(page);
 });
