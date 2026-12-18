@@ -9,6 +9,7 @@ window.developerBriefs = {
     tools: 'React, Vite, and Framer Motion.',
     status: 'Live website preview and recorded walkthrough available.',
     limitation: 'The salon and its content are fictional. The visit planner creates a local draft.',
+    recording: '/assets/showcase/avelin-row.mp4?v=compact-1080p',
     link: 'https://avelin-row.vercel.app/',
     label: 'Live preview'
   },
@@ -22,6 +23,7 @@ window.developerBriefs = {
     tools: 'React, Vite, and CSS motion.',
     status: 'Live website preview and recorded walkthrough available.',
     limitation: 'The profile and case studies are fictional. The inquiry form previews a draft in the browser.',
+    recording: '/assets/showcase/mara-velasco.mp4?v=compact-1080p',
     link: 'https://mara-velasco.vercel.app/',
     label: 'Live preview'
   },

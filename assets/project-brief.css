@@ -15,7 +15,7 @@
   border-radius: 20px;
   box-shadow: inset 0 1px #ffffff0c, 0 24px 72px #0008, 0 0 25px #52d6f414;
 }
-.project-brief:not(.project-recording)::backdrop { background:#050708a8;backdrop-filter:blur(5px) }
+.project-brief::backdrop { background:#050708a8;backdrop-filter:blur(5px) }
 .project-brief__shell { display: flex; flex-direction: column; max-height: min(88vh, 900px); }
 .project-brief__header { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid #ffffff18 }
 .project-brief__eyebrow { margin:0;color:#52d6f4;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase }
@@ -23,20 +23,16 @@
 .project-brief__close { width:40px;padding:0;font-size:1.35rem }
 .project-brief__close:hover { border-color:#52d6f4;color:#52d6f4 }
 .project-brief__body { overflow:auto;padding:22px;overscroll-behavior:contain;touch-action:pan-y }
-.project-recording::backdrop { background: rgb(5 7 8 / .84); }
-.project-recording__dismiss {
-  position: absolute;
-  inset-block-start: 10px;
-  inset-inline-end: 10px;
-  z-index: 1;
-  margin: 0;
+.project-brief__recording {
+  display: block;
+  width: 100%;
+  max-height: 56vh;
+  aspect-ratio: 16 / 9;
+  margin-top: 16px;
+  border: 1px solid #292929;
+  border-radius: 8px;
+  background: #08090a;
 }
-.project-recording__dismiss .project-brief__close {
-  width: 44px;
-  min-height: 44px;
-  background: rgb(8 9 10 / .88);
-}
-.project-recording video { display: block; width: 100%; max-height: 72vh; aspect-ratio: 16 / 9; background: #08090a; }
 .project-brief__body .detail-hero { padding:0;border:0 }
 .project-brief__body .detail-grid { grid-template-columns:minmax(0,1.1fr) minmax(180px,.8fr);gap:22px;align-items:center }
 .project-brief--developer .project-brief__body .detail-grid { grid-template-columns:minmax(0,1fr) }
@@ -73,4 +69,4 @@
   .project-brief__body .detail-visual { order:-1 }
   .project-brief__body .detail-visual img { max-height:190px }
 }
-@media(prefers-reduced-motion:reduce) { .project-brief:not(.project-recording)::backdrop { backdrop-filter:none } }
+@media(prefers-reduced-motion:reduce) { .project-brief::backdrop { backdrop-filter:none } }

@@ -40,11 +40,15 @@
     const primaryLink = primaryUrl
       ? `<a class="button primary" target="_blank" rel="noreferrer" href="${primaryUrl}">${escapeHTML(project.label)}</a>`
       : '';
+    const recordingUrl = isDeveloper ? safeURL(project.recording) : '';
+    const recording = recordingUrl
+      ? `<video class="project-brief__recording" src="${recordingUrl}" controls playsinline preload="metadata" aria-label="${escapeHTML(project.title)} walkthrough"></video>`
+      : '';
     const qrImageUrl = safeURL(project.qrImage);
     const qrCode = qrImageUrl
       ? `<figure class="project-brief__qr"><img src="${qrImageUrl}" width="148" height="148" alt="QR code for ${escapeHTML(project.title)}"><figcaption>Scan to open on your phone</figcaption></figure>`
       : '';
-    hero.innerHTML = `<div class="wrap detail-grid${qrCode ? ' detail-grid--with-qr' : ''}"><div><p class="eyebrow">${escapeHTML(project.type)}</p><h1>${escapeHTML(project.title)}</h1><p class="lede"><strong>${escapeHTML(project.subtitle)}</strong></p><p>${escapeHTML(project.description)}</p><div class="button-row">${primaryLink}${secondaryLink}</div></div>${image}${qrCode}</div>`;
+    hero.innerHTML = `<div class="wrap detail-grid${qrCode ? ' detail-grid--with-qr' : ''}"><div><p class="eyebrow">${escapeHTML(project.type)}</p><h1>${escapeHTML(project.title)}</h1><p class="lede"><strong>${escapeHTML(project.subtitle)}</strong></p><p>${escapeHTML(project.description)}</p>${recording}<div class="button-row">${primaryLink}${secondaryLink}</div></div>${image}${qrCode}</div>`;
     body.replaceChildren(hero);
 
     const steps = (Array.isArray(project.process) ? project.process : []).map((step) => `<li>${escapeHTML(step)}</li>`).join('');
@@ -73,33 +77,14 @@
   });
 
   closeButton.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => lastTrigger?.focus({ preventScroll: true }));
-})();
-
-(() => {
-  const dialog = document.querySelector('[data-recording-dialog]');
-  if (!dialog?.showModal) return;
-
-  const title = dialog.querySelector('[data-recording-title]');
-  const player = dialog.querySelector('video');
-  let activeLink;
-
-  document.querySelectorAll('a[data-recording]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      activeLink = link;
-      title.textContent = link.dataset.recording;
-      player.src = link.href;
-      dialog.showModal();
-    });
-  });
-
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
-    player.pause();
-    player.removeAttribute('src');
-    player.load();
-    activeLink?.focus({ preventScroll: true });
+    const player = body.querySelector('video');
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
+    lastTrigger?.focus({ preventScroll: true });
   });
 })();

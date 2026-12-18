@@ -164,37 +164,44 @@ test('tracker views, status, editing and persistence work', async ({ page, activ
   await expect(rows).toHaveCount(initialCount);
 });
 
-test('developer project brief and both recording players open and close', async ({ page, activate }) => {
-  const recordings = ['Avelin Row walkthrough', 'Mara Velasco walkthrough'];
+test('developer project briefs play recordings above their preview links', async ({ page, activate }) => {
+  const recordings = [
+    { id: 'avelin-row', name: 'Avelin Row' },
+    { id: 'mara-velasco', name: 'Mara Velasco' },
+  ];
   const mediaRequests = [];
   page.on('request', request => {
     if (new URL(request.url()).pathname.endsWith('.mp4')) mediaRequests.push(request.url());
   });
   await page.goto('/developer-projects/');
-  expect(mediaRequests, 'recordings should wait for a visitor to open them').toEqual([]);
+  await expect(page.getByRole('link', { name: 'Watch recording' })).toHaveCount(0);
+  expect(mediaRequests, 'recordings should wait until their brief is opened').toEqual([]);
 
-  const briefTrigger = page.locator('[data-project-brief="avelin-row"]');
-  await activate(briefTrigger);
   const brief = page.getByRole('dialog', { name: 'Project brief' });
-  await expect(brief.getByRole('heading', { name: 'Avelin Row' })).toBeVisible();
-  await activate(brief.locator('summary'));
-  await expect(brief.locator('details[open]')).toHaveCount(1);
-  await page.keyboard.press('Escape');
-  await expect(brief).toBeHidden();
-  await expect(briefTrigger).toBeFocused();
-
-  for (const name of recordings) {
-    const trigger = page.locator(`[data-recording="${name}"]`);
+  for (const { id, name } of recordings) {
+    const trigger = page.locator(`[data-project-brief="${id}"]`);
     await activate(trigger);
-    const dialog = page.getByRole('dialog', { name });
-    await expect(dialog).toBeVisible();
-    const video = dialog.locator('video');
+    await expect(brief.getByRole('heading', { name })).toBeVisible();
+    const video = brief.locator('video');
+    await expect(video).toBeVisible();
+    await expect(video).toHaveAttribute('aria-label', `${name} walkthrough`);
+    await expect(video).toHaveAttribute('src', new RegExp(`/${id}\\.mp4\\?`));
+    const preview = brief.getByRole('link', { name: 'Live preview' });
+    await expect(preview).toHaveAttribute('href', `https://${id}.vercel.app/`);
+    const playerBox = await video.boundingBox();
+    const previewBox = await preview.boundingBox();
+    expect(playerBox.y + playerBox.height).toBeLessThan(previewBox.y);
     await expect.poll(() => video.evaluate(player => player.videoWidth)).toBeGreaterThan(0);
     await video.evaluate(player => { player.muted = true; });
     await video.evaluate(player => player.play());
     await expect.poll(() => video.evaluate(player => player.currentTime)).toBeGreaterThan(0);
-    await activate(dialog.getByRole('button', { name: 'Close recording' }));
-    await expect(dialog).toBeHidden();
+    await activate(brief.locator('summary'));
+    await expect(brief.locator('details[open]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(brief).toBeHidden();
+    const closedVideo = page.locator('.project-brief__recording');
+    await expect(closedVideo).not.toHaveAttribute('src');
+    expect(await closedVideo.evaluate(player => player.paused)).toBe(true);
     await expect(trigger).toBeFocused();
   }
 });
