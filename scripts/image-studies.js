@@ -10,7 +10,7 @@
     'london-bus': {
       title: 'Red Bus Beneath Big Ben',
       summary: 'A London stock photo restyled as a Japanese manga editorial illustration with bold ink work and generous negative space.',
-      text: `Create one standalone 3:4 vertical illustration from Image 1. Use Image 1 as the sole reference for the London scene. Preserve the red double-decker bus, Big Ben, street perspective, recognizable forms, and their relative positions. Simplify incidental detail; add no unsupported objects or people.
+      text: `Create one standalone illustration from the attached source image at its original aspect ratio. Preserve the perspective, recognizable forms, and their relative positions. Simplify incidental detail; add no unsupported objects or people.
 
 STYLE: Japanese minimalist manga editorial. Draw with expressive black ink, bold contours, varied line weight, directional brush strokes, a few dry-brush marks, and restrained halftone. Keep the subject bold and recognizable within a quiet, asymmetric composition with generous clean margins and negative space. Use near-white paper, black ink, and one or two accent colors sampled from the photo. Keep textures subtle and the overall image uncluttered.
 
@@ -19,53 +19,53 @@ OUTPUT: One complete illustration only. No photo panel, comparison, split, colla
     'annecy': {
       title: 'Annecy Canal by the Lake',
       summary: 'Annecy’s canal, old town, lake, and alpine backdrop rendered in a richly textured vintage engraved illustration.',
-      text: `Create one standalone 3:4 vertical illustration. Image 1 controls the Annecy scene and its composition; Image 2 is a style reference only. Preserve the canal, old-town buildings, lake, mountains, bridge, boats, horizon, clouds, and original weather and lighting. Keep recognizable people and landmarks in their source positions. Omit illegible signage and add no objects or clouds absent from Image 1.
+      text: `Create one standalone illustration from the attached source image at its original aspect ratio. Preserve the composition, original lighting, and any visible weather. Keep recognizable subjects and details in their source positions. Omit illegible signage and add no elements absent from the source.
 
-STYLE: 1950s–1960s European storybook printmaking. Fully redraw the scene with bold black-ink contours, fine parallel hatching and cross-hatching, carved woodcut-like marks, and subtle hand-printed grain. Use a vivid retro palette—teal-cyan, vermilion, orange, golden ochre, cream, sun-yellow, olive, and emerald—adapted to the source lighting. Apply the style consistently across the entire scene. Do not copy Image 2's subject, objects, or composition.
+STYLE: 1950s–1960s European storybook printmaking. Fully redraw the scene with bold black-ink contours, fine parallel hatching and cross-hatching, carved woodcut-like marks, and subtle hand-printed grain. Use a vivid retro palette—teal-cyan, vermilion, orange, golden ochre, cream, sun-yellow, olive, and emerald—adapted to the source lighting. Apply the style consistently across the entire scene.
 
 OUTPUT: One polished, continuous illustration only. No original-photo panel, comparison, split, collage, divider, border, added text, labels, logo, watermark, or unrelated details.`
     },
     'porto-tram': {
       title: 'Porto Tram 22',
       summary: 'A Porto street photograph transformed into a dimensional paper-cut scene with stacked layers and softly cast shadows.',
-      text: `Create one standalone 3:4 vertical artwork of Porto Tram 22. Image 1 controls the subject, setting, perspective, proportions, and color atmosphere. Preserve the tram and recognizable Porto street details; simplify only incidental clutter. Image 2 is a material and style reference only—do not copy its subject, objects, text, or composition.
+      text: `Create one standalone artwork from the attached source image at its original aspect ratio. Use it to guide the subject, setting, perspective, proportions, and color atmosphere. Preserve the subject and recognizable details. Simplify only incidental clutter.
 
-STYLE: Refined paper sculpture combining layered cut-paper forms, a dimensional papercraft diorama, and architectural relief. Build the whole scene from precise overlapping paper layers with sculpted edges, subtle cast shadows, delicate translucency, and believable paper texture. Let the paper forms create the scene; do not place a decorative frame over an unchanged photo. Keep the lighting soft and natural, with restrained photo-inspired color. Aim for a spacious, elegant contemporary art-poster composition with architectural editorial sensibility. Avoid glossy CGI, plastic surfaces, childish craft textures, and effects that compete with the tram.
+STYLE: Refined paper sculpture combining layered cut-paper forms, a dimensional papercraft diorama, and architectural relief. Build the whole scene from precise overlapping paper layers with sculpted edges, subtle cast shadows, delicate translucency, and believable paper texture. Let the paper forms create the scene; do not place a decorative frame over an unchanged photo. Keep the lighting soft and natural, with restrained photo-inspired color. Aim for a spacious, elegant contemporary art-poster composition with architectural editorial sensibility. Avoid glossy CGI, plastic surfaces, childish craft textures, and effects that compete with the main subject.
 
 OUTPUT: One cohesive, continuous artwork only. No original-photo panel, comparison, split, diptych, collage, border, divider, caption, added text, logo, or watermark.`
     },
     'fuji': {
       title: 'Fuji in Bloom',
       summary: 'A spring travel photograph translated into a raised-paint treatment while retaining the pagoda, blossoms, and Mount Fuji.',
-      text: `Create one standalone vertical painting of the scene in Image 1. Preserve its subject identity, pose, proportions, perspective, important objects, architecture, landscape contours, and essential details. Simplify only incidental background clutter. Add nothing absent from the source.
+      text: `Create one standalone painting from the attached source image at its original aspect ratio. Preserve its subject identity, pose, proportions, perspective, important objects, architecture, landscape contours, and essential details. Simplify only incidental background clutter. Add nothing absent from the source.
 
 STYLE: Premium handmade oil painting with thick, tactile palette-knife impasto and sculptural relief. Form organically connected raised ridges and fractured paint shapes with softly lit edges and recessed shadows. Let marks follow the subject’s form and the scene’s structure—such as fur, fabric, architecture, terrain, clouds, or water. Avoid random cracks, flat filters, and crack overlays. Preserve fine facial and other defining details with smoother localized paint. Keep foreground texture defined and distant texture softer. Use soft matte lighting, restrained contrast, and an atmospheric mood.
 
-COLOR: Derive a distinct palette from Image 1. Use at least three related tonal values for highlights, midtones, and shadows; keep any contrasting temperature accents subtle. Do not reuse a fixed palette across images.
+COLOR: Derive a distinct palette from the source image. Use at least three related tonal values for highlights, midtones, and shadows; keep any contrasting temperature accents subtle. Do not reuse a fixed palette across images.
 
 OUTPUT: One complete, edge-to-edge artwork only. No original-photo panel, comparison, split, diptych, collage, frame, border, added text, label, logo, or watermark. Retain source signage only when it is an integral, legible part of the scene.`
     },
     'striped-tabby': {
       title: 'Striped Tabby on a Weathered Roof',
       summary: 'A rooftop tabby translated into a minimalist flat-vector editorial illustration with clean outlines and photo-inspired color blocking.',
-      text: `Create one standalone 3:4 vertical illustration of Image 1’s striped tabby on the weathered roof. Preserve the cat’s coat pattern, yellow-green eyes, seated pose, proportions, and recognizable silhouette. Keep the essential roof and leafy setting, simplifying incidental detail. Image 2 guides style only; do not copy its subject, palette, or composition.
+      text: `Create one standalone illustration from the attached source image at its original aspect ratio. Preserve the subject’s defining colors, markings, pose, proportions, and recognizable silhouette. Keep the essential setting, simplifying incidental detail.
 
 STYLE: Minimalist flat-vector fashion editorial. Use clean flowing shapes, ultra-fine consistent outlines, crisp color blocks, and restrained one- or two-tone shadows. Keep the result polished and graphic. No gradients, realistic textures, or painterly effects.
 
-COLOR AND COMPOSITION: Choose up to four main colors from Image 1: a dominant subject color, one contrasting accent, an optional small detail color, and a separate muted-light solid background. Keep the cat at a similar scale and orientation, occupying roughly 55–65% of the canvas, with generous negative space. Preserve the details needed to recognize the cat and setting.
+COLOR AND COMPOSITION: Choose up to four main colors from the source image: a dominant subject color, one contrasting accent, an optional small detail color, and a separate muted-light solid background. Keep the subject at a similar scale and orientation, with generous negative space where the framing allows. Preserve the details needed to recognize the subject and setting.
 
 OUTPUT: One complete illustration only. No photo panel, comparison, split, collage, text, title, label, logo, watermark, frame, or decorative additions.`
     },
     'camper': {
       title: 'Camper Van',
       summary: 'A camper-van scene reimagined as a unified artwork, using a separate image as the visual-style reference.',
-      text: `Create one standalone 3:4 vertical artwork of the camper van in Image 1. Image 1 controls the subject, recognizable features, pose, setting, and story. Image 2 controls the art style only—its medium, marks, palette, texture, and mood. Never copy Image 2’s subject, objects, or composition.
+      text: `Create one standalone artwork from the attached source image at its original aspect ratio. Use it to guide the subject, recognizable features, pose, setting, and story. If a separate style reference is provided, use it for its medium, marks, palette, texture, and mood while keeping the subject, objects, and composition of the source image.
 
-Preserve the camper van’s identity and defining details. Keep its essential silhouette, proportions, pose, and relationship to the setting; simplify distracting background elements without losing the source’s story. Recompose only when it improves the artwork, keeping a clear focal subject and intentional breathing room.
+Preserve the subject’s identity and defining details. Keep its essential silhouette, proportions, pose, and relationship to the setting; simplify distracting background elements without losing the source’s story. Recompose only when it improves the artwork, keeping a clear focal subject and intentional breathing room.
 
-STYLE: Reinterpret the scene as a polished, cohesive artwork in Image 2’s visual language. Apply its line quality, shapes, texture, color relationships, and level of detail consistently across the canvas. Integrate distinctive reference treatments—such as paper layers, painted fields, or rough edges—into the scene itself.
+STYLE: Reinterpret the scene as a polished, cohesive artwork in the style reference’s visual language. If only the source image is attached, use a warm travel watercolor style with transparent washes, soft edges, and subtle paper grain. Apply the chosen style’s line quality, shapes, texture, color relationships, and level of detail consistently across the canvas. Integrate distinctive treatments—such as paper layers, painted fields, or rough edges—into the scene itself.
 
-OUTPUT: One finished image filling the canvas. No original-photo panel, comparison, split, diptych, collage, added labels, captions, text, logo, watermark, border, or decorative elements absent from the reference.`
+OUTPUT: One finished image filling the canvas. No original-photo panel, comparison, split, diptych, collage, added labels, captions, text, logo, watermark, border, or decorative elements absent from the source.`
     }
   };
 

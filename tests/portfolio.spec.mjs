@@ -383,24 +383,47 @@ test('Creative features The Lighthouse before the series and opens its brief', a
   await expect(details).toBeFocused();
 });
 
-test('creative comparison prompt opens and returns focus on close', async ({ page, activate }) => {
+test('creative comparison prompts open, copy reusable styles, and return focus on close', async ({ page, context, activate }) => {
+  let copiedText;
+  await context.exposeBinding('captureStylePrompt', (_, text) => { copiedText = text; });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: window.captureStylePrompt },
+    });
+  });
   await page.goto('/creative-projects/');
-  const promptTrigger = page.locator('[data-study]').first();
-  await promptTrigger.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  await activate(promptTrigger);
-  const prompt = page.getByRole('dialog', { name: 'Red Bus Beneath Big Ben' });
-  await expect(prompt).toBeVisible();
-  await expect(prompt.locator('[data-prompt-text]')).toContainText('London scene');
-  const body = prompt.getByRole('region', { name: 'Prompt details' });
-  await expect(body).toHaveAttribute('tabindex', '0');
-  const scrolls = await body.evaluate(element => element.scrollHeight > element.clientHeight);
-  if (scrolls) {
-    await body.press('End');
-    await expect.poll(() => body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  const styles = {
+    'london-bus': 'Japanese minimalist manga editorial',
+    annecy: 'European storybook printmaking',
+    'porto-tram': 'Refined paper sculpture',
+    fuji: 'palette-knife impasto',
+    'striped-tabby': 'Minimalist flat-vector fashion editorial',
+    camper: 'warm travel watercolor',
+  };
+  const prompt = page.locator('[data-prompt-dialog]');
+  for (const [study, style] of Object.entries(styles)) {
+    const promptTrigger = page.locator('[data-study="' + study + '"]');
+    await promptTrigger.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await activate(promptTrigger);
+    await expect(prompt).toBeVisible();
+    const content = prompt.locator('[data-prompt-text]');
+    await expect(content).toContainText('from the attached source image at its original aspect ratio');
+    await expect(content).toContainText(style);
+    await expect(content).not.toContainText(/\b(?:London|Big Ben|Annecy|Porto|Fuji|tabby|camper van|double-decker|weathered roof|Image [12]|3:4)\b/i);
+    copiedText = undefined;
+    await activate(prompt.getByRole('button', { name: 'Copy prompt' }));
+    await expect.poll(() => copiedText).toBe(await content.textContent());
+    const body = prompt.getByRole('region', { name: 'Prompt details' });
+    await expect(body).toHaveAttribute('tabindex', '0');
+    const scrolls = await body.evaluate(element => element.scrollHeight > element.clientHeight);
+    if (scrolls) {
+      await body.press('End');
+      await expect.poll(() => body.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+    }
+    await activate(prompt.getByRole('button', { name: 'Close prompt details' }));
+    await expect(prompt).toBeHidden();
+    await expect(promptTrigger).toBeFocused();
   }
-  await activate(prompt.getByRole('button', { name: 'Close prompt details' }));
-  await expect(prompt).toBeHidden();
-  await expect(promptTrigger).toBeFocused();
 });
 
 test('contact form prepares a Gmail draft and hands off to the email app', async ({ page, context, activate }) => {
